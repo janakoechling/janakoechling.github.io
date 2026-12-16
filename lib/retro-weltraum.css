@@ -82,7 +82,7 @@ h1 .h1a{font-size:clamp(18px,3vw,38px)!important;color:var(--rw-text)!important;
 
 /* Kampfstation statt Saturn (wird von retro-weltraum.js eingesetzt, selbst gezeichnet) */
 .rw-station{width:100%;height:100%;display:block;overflow:visible;cursor:pointer}
-.world>svg:not(.rw-station),.scene>*:not(.rw-station){display:none!important}
+.world>svg:not(.rw-station):not(.rw-planet),.scene>*:not(.rw-station):not(.rw-planet):not(.rw-crew){display:none!important}
 .world{max-width:460px!important}
 .scene{aspect-ratio:1}
 .rw-station .spin{animation:rwdrift 90s linear infinite}
@@ -253,3 +253,50 @@ html .driver-popover.lw-tour .driver-popover-arrow-side-bottom{border-bottom-col
 /* Academy: großes Wort etwas kleiner, damit es die Station nicht berührt */
 h1:has(.h1a) em{font-size:clamp(46px,7.4vw,100px)!important}
 .hero h1:not(:has(.h1a)) em{font-size:1em!important;padding:0!important}
+
+/* Freundlicher Wald- und Seenplanet (statt Kampfstation) */
+.rw-planet{width:100%;height:100%;display:block;overflow:visible}
+
+.rw-planet .clouds{animation:rwclouds 60s linear infinite}
+.rw-planet .clouds2{animation:rwclouds 95s linear infinite reverse}
+.rw-planet .land{animation:rwclouds 160s linear infinite}
+.rw-planet .glow{transform-origin:200px 200px;animation:rwglow 6s ease-in-out infinite}
+.rw-planet .moonorb{transform-origin:200px 200px;animation:rwspin2 40s linear infinite}
+.rw-planet .twk{animation:rwlamp 3s ease-in-out infinite}
+.rw-planet .twk:nth-child(2n){animation-delay:-1.5s}
+.rw-planet .ship{animation:rwship 18s ease-in-out infinite}
+@keyframes rwclouds{to{transform:translateX(-300px)}}
+@keyframes rwglow{50%{opacity:.6;transform:scale(1.04)}}
+@keyframes rwspin2{to{transform:rotate(360deg)}}
+@keyframes rwship{0%,100%{transform:translate(0,0)}50%{transform:translate(-26px,10px)}}
+
+/* Heldentruppe vor dem Planeten (Startseite) */
+.world{position:relative}
+.rw-crew{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);width:96%;display:flex;justify-content:center;align-items:flex-end;gap:2%;z-index:3}
+.rw-hero{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));transition:transform .2s}
+.rw-hero svg{display:block;width:100%;height:auto}
+.rw-hero.h0{width:22%}.rw-hero.h1{width:24%}.rw-hero.h2{width:31%}
+.rw-hero:hover,.rw-hero.talk{transform:translateY(-6px)}
+.rw-hero:focus-visible{outline:3px solid var(--rw-yellow);outline-offset:4px;border-radius:6px}
+.rw-hero .rw-name{margin-top:2px;font:700 11px "Share Tech Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--rw-yellow);background:#0c0e13;border:1px solid rgba(255,210,31,.5);border-radius:2px;padding:1px 6px}
+.rw-hero .wave{transform-box:view-box;transform-origin:78px 78px;animation:rwwave 2.4s ease-in-out infinite}
+.rw-hero .orb{animation:rwlamp 2.6s ease-in-out infinite;filter:drop-shadow(0 0 6px #9fe8ff)}
+.rw-hero.h2 svg{animation:rwbounce 3.2s ease-in-out infinite}
+@keyframes rwwave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(-16deg)}20%,40%{transform:rotate(10deg)}}
+@keyframes rwbounce{50%{transform:translateY(-4px) scaleY(1.02)}}
+.rw-bubble{position:absolute;left:50%;bottom:100%;transform:translate(-50%,8px);width:min(300px,92vw);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  background:#0c0e13;color:#eef0f4;border:1px solid var(--rw-yellow);border-radius:6px;padding:10px 12px;font:600 15px/1.4 "Nunito Sans",system-ui,sans-serif;box-shadow:0 0 22px rgba(255,210,31,.2)}
+.rw-bubble b{color:var(--rw-yellow);font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:.04em;display:block;margin-bottom:2px}
+.rw-bubble.on{opacity:1;transform:translate(-50%,-6px)}
+@media(max-width:760px){.world{max-width:280px!important;margin-bottom:34px!important}}
+
+/* Lord Kragor (Gegenspieler bei „nichts gefunden“) */
+.rw-kragor{position:fixed;right:16px;bottom:16px;z-index:9000;display:flex;align-items:flex-end;gap:10px;max-width:min(420px,94vw);
+  transform:translateY(130%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s;pointer-events:none}
+.rw-kragor.on{transform:none;opacity:1;pointer-events:auto}
+.rw-kragor svg{width:96px;flex:none;filter:drop-shadow(0 0 16px rgba(255,59,48,.35))}
+.rw-kragor .visor{animation:rwlamp 1.2s ease-in-out infinite}
+.rw-kragor p{margin:0 0 30px;background:#120a10;color:#f3e9ee;border:1px solid #ff3b30;border-radius:6px;padding:10px 32px 10px 12px;font:600 15px/1.4 "Nunito Sans",system-ui,sans-serif;box-shadow:0 0 24px rgba(255,59,48,.3)}
+.rw-kragor p b{display:block;color:#ff6b5f;font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:.05em}
+.rw-kragor button{position:absolute;right:6px;bottom:58px;border:0;background:none;color:#f3e9ee;font-size:16px;cursor:pointer;padding:4px}
+@media(prefers-reduced-motion:reduce){.rw-planet *,.rw-hero *,.rw-kragor *{animation:none!important}}
