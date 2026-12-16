@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jana Köchlings Lerngalaxie</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500;9..144,600;9..144,700,100&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="/lib/fonts/3de277eda4.css" rel="stylesheet">
 <style>
 /* VOICE: edel, ruhig, aber einladend – ein Lehrerzimmer mit Humor
    IDEA: eine kleine Lernwelt – ein Planet, um den Schlüssel, Buch, Zahnrad und Sterne kreisen
@@ -608,6 +607,11 @@ q.addEventListener("input", () => {
   const seen = new Set();
   SECTIONS.forEach(s => s.items.forEach(i => { if (!seen.has(i.href) && (i.title + " " + (i.info || "") + " " + label(s)).toLowerCase().includes(t)) { seen.add(i.href); hits.push([i, s]); } }));
   hits.sort((a, b) => byTitle(a[0], b[0]));
+  /* Tippfehler verzeihen (Fuse.js): ähnliche Treffer hinten anhängen, z. B. „Timr“ → Timer */
+  if (window.LWFuzzy) {
+    const all = []; SECTIONS.forEach(s => s.items.forEach(i => all.push({ i, s, title: i.title, info: i.info || "", sec: label(s) })));
+    LWFuzzy.find(all, raw, [{ name: "title", weight: 3 }, "info", "sec"]).forEach(x => { if (!seen.has(x.i.href)) { seen.add(x.i.href); hits.push([x.i, x.s]); } });
+  }
   SECTIONS.forEach(s => { document.getElementById("tab-" + s.id).setAttribute("aria-selected", false); document.getElementById("p-" + s.id).hidden = true; });
   const curSec = SECTIONS.find(s => s.id === current) || SECTIONS[0];
   const backBtn = el("button", { type: "button", className: "search-back", textContent: "✕ Suche schließen · zurück zu „" + label(curSec) + "“", onclick: clearSearch });
@@ -633,6 +637,7 @@ q.addEventListener("keydown", e => {
   scrollToResults();
 });
 show(location.hash.slice(1));
+document.addEventListener("lw-fuzzy-ready", () => { if (q.value.trim()) q.dispatchEvent(new Event("input")); });
 
 /* ---------- Klänge (Web Audio, keine Dateien nötig) ---------- */
 let ac = null, master, verb, pad = null, sparkleT = null;
@@ -794,5 +799,9 @@ ufo.addEventListener("click", () => { ufoSnd(); ufo.classList.add("zip"); setTim
 }
 </script>
 <script src="/timer-widget.js?v=20261202-2" defer></script>
+<script src="/lib/fuzzy-suche.js"></script>
+<script src="/lib/vendor/gsap/gsap.min.js" defer></script>
+<script src="/lib/vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="/lib/scroll-effekte.js" defer></script>
 </body>
 </html>
