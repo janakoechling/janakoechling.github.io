@@ -1,0 +1,255 @@
+/* =====================================================================
+   RETRO-WELTRAUM-LOOK (Sci-Fi-Kino der späten 70er/80er) für die Lerngalaxie
+   – Startseite (/index.html) und Academy (/academy/index.html).
+   Eigenständiges Design: Sternenfeld, gelbe Titel, Cockpit-Konsolen, Zielerfassungs-Display.
+   Keine fremden Logos, Schriften, Figuren, Bilder oder Musik.
+
+   ZURÜCK ZUM ALTEN DESIGN: In index.html und academy/index.html jeweils die zwei Zeilen
+     <link href="/lib/retro-weltraum.css" rel="stylesheet">
+     <script src="/lib/retro-weltraum.js" defer></script>
+   löschen. Sonst muss nichts geändert werden.
+   ===================================================================== */
+@import url("/lib/fonts/retro-scifi.css");
+
+:root{color-scheme:dark!important;
+  --rw-space:#03040a;--rw-panel:#171a21;--rw-panel2:#1f232c;--rw-edge:#3a404c;--rw-edge2:#565e6d;
+  --rw-yellow:#ffd21f;--rw-amber:#ffad1f;--rw-red:#ff4b3a;--rw-green:#5dff9a;--rw-blue:#5cc8ff;
+  --rw-text:#eef0f4;--rw-mut:#b7bdc9;
+  --bg:var(--rw-space);--card:var(--rw-panel);--ink:var(--rw-text);--mut:var(--rw-mut);--line:var(--rw-edge);--chip:#232833;
+  --navy:#0b0d12;--navy2:#0b0d12;--bronze:var(--rw-amber);--bronze2:var(--rw-yellow);--bronze3:#ffe48a}
+html,body{background:var(--rw-space) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='94' cy='41' r='1' fill='%23fff' fill-opacity='0.66'/%3E%3Ccircle cx='36' cy='8' r='1.3' fill='%23fff' fill-opacity='0.95'/%3E%3Ccircle cx='320' cy='306' r='0.6' fill='%23fff' fill-opacity='0.69'/%3E%3Ccircle cx='144' cy='312' r='0.6' fill='%23fff' fill-opacity='0.52'/%3E%3Ccircle cx='377' cy='10' r='0.8' fill='%23fff' fill-opacity='0.87'/%3E%3Ccircle cx='77' cy='124' r='0.8' fill='%23fff' fill-opacity='0.41'/%3E%3Ccircle cx='242' cy='269' r='1.3' fill='%23fff' fill-opacity='0.51'/%3E%3Ccircle cx='99' cy='112' r='1.3' fill='%23fff' fill-opacity='0.90'/%3E%3Ccircle cx='3' cy='117' r='0.8' fill='%23fff' fill-opacity='0.90'/%3E%3Ccircle cx='203' cy='166' r='1.3' fill='%23fff' fill-opacity='0.54'/%3E%3Ccircle cx='181' cy='93' r='0.8' fill='%23fff' fill-opacity='0.88'/%3E%3Ccircle cx='17' cy='19' r='0.8' fill='%23fff' fill-opacity='0.69'/%3E%3Ccircle cx='259' cy='280' r='0.6' fill='%23fff' fill-opacity='1.00'/%3E%3Ccircle cx='78' cy='165' r='0.6' fill='%23fff' fill-opacity='0.76'/%3E%3Ccircle cx='176' cy='73' r='1' fill='%23fff' fill-opacity='0.84'/%3E%3Ccircle cx='128' cy='223' r='0.8' fill='%23fff' fill-opacity='0.42'/%3E%3Ccircle cx='25' cy='92' r='1.3' fill='%23fff' fill-opacity='0.75'/%3E%3Ccircle cx='95' cy='132' r='0.6' fill='%23fff' fill-opacity='0.54'/%3E%3Ccircle cx='10' cy='143' r='0.6' fill='%23fff' fill-opacity='0.93'/%3E%3Ccircle cx='382' cy='294' r='0.8' fill='%23fff' fill-opacity='0.36'/%3E%3Ccircle cx='116' cy='386' r='1' fill='%23fff' fill-opacity='0.91'/%3E%3Ccircle cx='348' cy='272' r='0.6' fill='%23fff' fill-opacity='0.54'/%3E%3Ccircle cx='77' cy='178' r='0.6' fill='%23fff' fill-opacity='0.51'/%3E%3Ccircle cx='240' cy='64' r='1.3' fill='%23fff' fill-opacity='0.36'/%3E%3Ccircle cx='18' cy='68' r='0.8' fill='%23fff' fill-opacity='1.00'/%3E%3Ccircle cx='229' cy='176' r='0.6' fill='%23fff' fill-opacity='0.63'/%3E%3Ccircle cx='83' cy='24' r='0.6' fill='%23fff' fill-opacity='0.83'/%3E%3Ccircle cx='238' cy='388' r='1.3' fill='%23fff' fill-opacity='0.38'/%3E%3Ccircle cx='196' cy='100' r='0.6' fill='%23fff' fill-opacity='0.43'/%3E%3Ccircle cx='212' cy='310' r='1' fill='%23fff' fill-opacity='0.77'/%3E%3Ccircle cx='80' cy='81' r='1' fill='%23fff' fill-opacity='0.62'/%3E%3Ccircle cx='15' cy='168' r='0.6' fill='%23fff' fill-opacity='0.77'/%3E%3Ccircle cx='171' cy='86' r='0.6' fill='%23fff' fill-opacity='0.37'/%3E%3Ccircle cx='102' cy='97' r='0.6' fill='%23fff' fill-opacity='0.85'/%3E%3Ccircle cx='167' cy='105' r='0.8' fill='%23fff' fill-opacity='0.38'/%3E%3Ccircle cx='371' cy='226' r='1.3' fill='%23fff' fill-opacity='0.61'/%3E%3Ccircle cx='360' cy='262' r='0.6' fill='%23fff' fill-opacity='0.67'/%3E%3Ccircle cx='37' cy='84' r='1.3' fill='%23fff' fill-opacity='0.93'/%3E%3Ccircle cx='370' cy='135' r='1' fill='%23fff' fill-opacity='0.87'/%3E%3Ccircle cx='257' cy='326' r='1.3' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='321' cy='320' r='0.8' fill='%23fff' fill-opacity='0.95'/%3E%3Ccircle cx='383' cy='30' r='0.8' fill='%23fff' fill-opacity='0.98'/%3E%3Ccircle cx='267' cy='18' r='1.3' fill='%23fff' fill-opacity='0.43'/%3E%3Ccircle cx='387' cy='267' r='0.6' fill='%23fff' fill-opacity='0.92'/%3E%3Ccircle cx='275' cy='186' r='1' fill='%23fff' fill-opacity='0.84'/%3E%3Ccircle cx='371' cy='87' r='0.6' fill='%23fff' fill-opacity='0.49'/%3E%3Ccircle cx='63' cy='244' r='0.8' fill='%23fff' fill-opacity='0.43'/%3E%3Ccircle cx='324' cy='313' r='0.6' fill='%23fff' fill-opacity='0.71'/%3E%3Ccircle cx='351' cy='81' r='1.3' fill='%23fff' fill-opacity='0.56'/%3E%3Ccircle cx='357' cy='309' r='1' fill='%23fff' fill-opacity='0.94'/%3E%3Ccircle cx='176' cy='32' r='1.3' fill='%23fff' fill-opacity='0.42'/%3E%3Ccircle cx='224' cy='103' r='0.6' fill='%23fff' fill-opacity='0.38'/%3E%3Ccircle cx='32' cy='352' r='0.6' fill='%23fff' fill-opacity='0.54'/%3E%3Ccircle cx='139' cy='30' r='1.3' fill='%23fff' fill-opacity='0.64'/%3E%3Ccircle cx='82' cy='391' r='1' fill='%23fff' fill-opacity='0.50'/%3E%3Ccircle cx='195' cy='387' r='0.6' fill='%23fff' fill-opacity='0.40'/%3E%3Ccircle cx='366' cy='319' r='0.8' fill='%23fff' fill-opacity='0.68'/%3E%3Ccircle cx='174' cy='343' r='1' fill='%23fff' fill-opacity='0.39'/%3E%3Ccircle cx='353' cy='78' r='0.8' fill='%23fff' fill-opacity='0.95'/%3E%3Ccircle cx='191' cy='47' r='1.3' fill='%23fff' fill-opacity='0.46'/%3E%3Ccircle cx='350' cy='71' r='0.6' fill='%23fff' fill-opacity='0.56'/%3E%3Ccircle cx='344' cy='103' r='0.6' fill='%23fff' fill-opacity='0.81'/%3E%3Ccircle cx='2' cy='125' r='1.3' fill='%23fff' fill-opacity='0.42'/%3E%3Ccircle cx='314' cy='240' r='1.3' fill='%23fff' fill-opacity='0.40'/%3E%3Ccircle cx='98' cy='339' r='0.8' fill='%23fff' fill-opacity='0.50'/%3E%3Ccircle cx='72' cy='346' r='0.6' fill='%23fff' fill-opacity='0.79'/%3E%3Ccircle cx='244' cy='125' r='1' fill='%23fff' fill-opacity='0.86'/%3E%3Ccircle cx='227' cy='375' r='1.3' fill='%23fff' fill-opacity='0.86'/%3E%3Ccircle cx='245' cy='177' r='0.6' fill='%23fff' fill-opacity='0.51'/%3E%3Ccircle cx='239' cy='394' r='0.8' fill='%23fff' fill-opacity='0.44'/%3E%3C/svg%3E") repeat!important}
+body{color:var(--rw-text)}
+::selection{background:var(--rw-yellow);color:#000}
+
+/* ---------- Kopf: tiefes Schwarz mit Sternen ---------- */
+header{background:radial-gradient(900px 420px at 75% 0%,rgba(92,200,255,.08),transparent 70%),var(--rw-space)!important;color:var(--rw-text)}
+header::after{background:linear-gradient(rgba(3,4,10,0),var(--rw-space))!important}
+.sky i,.stars i,.cosmos i{background:#fff!important;box-shadow:none!important;border-radius:0!important}
+.sky i.b,.cosmos i.b{box-shadow:0 0 4px 1px rgba(255,255,255,.55)!important}
+.stars i{width:2px!important;height:2px!important}
+.nebula,.rocket,.astro,.sat,.ufo,.cloud,.peek{display:none!important}
+.shoot{background:linear-gradient(90deg,#fff,rgba(255,255,255,0))!important}
+.shoot::after{box-shadow:0 0 8px 2px rgba(255,255,255,.8)!important}
+
+/* Überschrift: gelbe Kino-Titel-Optik */
+h1{font-family:Orbitron,"Nunito Sans",system-ui,sans-serif!important;font-weight:900!important;font-variation-settings:normal!important;
+  color:var(--rw-yellow)!important;text-transform:uppercase;letter-spacing:.04em!important;line-height:1.04!important;
+  text-shadow:0 0 18px rgba(255,210,31,.35)}
+h1 em{font-style:normal!important;animation:none!important;background:none!important;color:transparent!important;
+  -webkit-text-stroke:2px var(--rw-yellow);text-shadow:0 0 22px rgba(255,210,31,.45);letter-spacing:.06em}
+@supports not (-webkit-text-stroke:1px #000){h1 em{color:var(--rw-yellow)!important}}
+h1 .h1a{font-size:clamp(18px,3vw,38px)!important;color:var(--rw-text)!important;letter-spacing:.12em!important;text-shadow:none}
+.sub{color:#cdd2dc!important}
+.hello{font-family:"Share Tech Mono",ui-monospace,monospace!important;text-transform:uppercase;letter-spacing:.12em;font-size:14px!important;
+  color:var(--rw-green)!important;background:rgba(93,255,154,.07)!important;border:1px solid rgba(93,255,154,.35)!important;border-radius:3px!important}
+.hello i{display:none!important}
+
+/* Schalter oben (Klang, Effekte, Fortschritt) als Konsolen-Tasten */
+.sound button,.bgm,.sfx,.prog,#tour,.tourbtn{font-family:"Share Tech Mono",ui-monospace,monospace!important;text-transform:uppercase;letter-spacing:.08em;
+  background:linear-gradient(#262b35,#15181e)!important;color:var(--rw-text)!important;border:1px solid var(--rw-edge2)!important;border-radius:4px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #000!important;backdrop-filter:none!important}
+.sound button[aria-pressed=true],.bgm[aria-pressed=true]{background:linear-gradient(#ffd84a,#e8a90f)!important;color:#000!important;border-color:#ffe37a!important}
+.sfx[aria-pressed=true]{color:var(--rw-green)!important}
+.prog{animation:none!important}
+.prog .shine,.prog .spk{display:none!important}
+.prog .rb{stroke:#2c313c!important;fill:#0c0e13!important}
+.prog .rf{stroke:var(--rw-yellow)!important}
+.prog small{color:var(--rw-mut)!important}
+.prog b{color:var(--rw-yellow)!important;font-family:Orbitron,sans-serif!important}
+.progpanel{background:var(--rw-panel)!important;border:1px solid var(--rw-edge2)!important;border-radius:6px!important;color:var(--rw-text)}
+.pp-h{font-family:Orbitron,sans-serif!important;color:var(--rw-yellow)!important;font-size:17px!important}
+.pp-sum,.pp-note{color:var(--rw-mut)!important}
+.pp-note b{color:var(--rw-text)!important}
+.pp-row .l{color:var(--rw-text)!important;font-family:"Share Tech Mono",monospace}
+.pp-bar{background:#0c0e13!important;border:1px solid var(--rw-edge);border-radius:2px!important}
+.pp-bar i{background:repeating-linear-gradient(90deg,var(--rw-yellow) 0 8px,transparent 8px 10px)!important;border-radius:0!important}
+
+/* Suche als Eingabe-Konsole */
+.search input{font-family:"Share Tech Mono",ui-monospace,monospace!important;font-size:17px!important;letter-spacing:.04em;border-radius:4px!important;
+  background:#07090d!important;color:var(--rw-green)!important;border:1px solid var(--rw-edge2)!important;box-shadow:inset 0 0 18px rgba(93,255,154,.06)!important}
+.search input::placeholder{color:rgba(93,255,154,.55)!important}
+.search input:focus{background:#07090d!important;color:var(--rw-green)!important;border-color:var(--rw-green)!important;box-shadow:0 0 0 3px rgba(93,255,154,.25)!important}
+.search svg{stroke:var(--rw-green)!important}
+.search .q-clear,.search .x{background:#262b35!important;color:var(--rw-text)!important;border-radius:3px!important}
+.q-jump,.search-back{font-family:"Share Tech Mono",monospace!important;text-transform:uppercase;letter-spacing:.06em;border-radius:3px!important;
+  background:#15181e!important;color:var(--rw-yellow)!important;border:1px solid rgba(255,210,31,.55)!important}
+
+/* Knopf zur Academy */
+.academy-cta{font-family:Orbitron,sans-serif!important;text-transform:uppercase;letter-spacing:.05em;font-size:14px!important;border-radius:4px!important;
+  background:linear-gradient(#ffdd55,#f0b210)!important;color:#000!important;border:1px solid #ffe88f!important;box-shadow:0 0 22px rgba(255,210,31,.3)!important}
+.academy-cta small{color:#3a2a00!important;font-family:"Nunito Sans",sans-serif;text-transform:none;letter-spacing:0}
+.academy-cta .arr{color:#000!important}
+
+/* Kampfstation statt Saturn (wird von retro-weltraum.js eingesetzt, selbst gezeichnet) */
+.rw-station{width:100%;height:100%;display:block;overflow:visible;cursor:pointer}
+.world>svg:not(.rw-station),.scene>*:not(.rw-station){display:none!important}
+.world{max-width:460px!important}
+.scene{aspect-ratio:1}
+.rw-station .spin{animation:rwdrift 90s linear infinite}
+.rw-station .holo{animation:rwholo 4s steps(1) infinite}
+.rw-station .charge{opacity:0}
+.rw-station.fire .charge{animation:rwcharge 2.2s ease-in forwards}
+.rw-station.fire .beam{animation:rwbeam 2.2s ease-out forwards}
+.rw-station .beam{opacity:0}
+.rw-station .lamp{animation:rwlamp 3s ease-in-out infinite}
+.rw-station .lamp:nth-child(3n){animation-delay:-1s}.rw-station .lamp:nth-child(4n){animation-delay:-2s}
+.rw-station .scan{animation:rwscan 3.5s linear infinite}
+.rw-station text{font-family:"Share Tech Mono",ui-monospace,monospace}
+@keyframes rwdrift{to{transform:translateX(-120px)}}
+@keyframes rwholo{0%,92%,96%{opacity:1}94%,98%{opacity:.4}}
+@keyframes rwcharge{0%{opacity:0}30%,70%{opacity:1}100%{opacity:0}}
+@keyframes rwbeam{0%,55%{opacity:0;stroke-dashoffset:600}62%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
+@keyframes rwlamp{50%{opacity:.3}}
+@keyframes rwscan{from{transform:translateY(-40px)}to{transform:translateY(440px)}}
+
+/* Raumschiffe im Kopfbereich (selbst gezeichnet) */
+.rw-fleet{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.rw-cruiser{position:absolute;width:min(560px,70vw);left:-10%;top:-260px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.8));animation:rwcruise 60s linear infinite;animation-delay:2s}
+@keyframes rwcruise{0%{transform:translate(0,0)}100%{transform:translate(45vw,420px)}}
+.rw-fighter{position:absolute;width:54px;left:-80px;animation:rwfly 14s linear infinite}
+.rw-fighter.f2{animation-delay:-7s;width:40px}
+.rw-fighter.f3{animation-delay:-3.5s;width:46px;animation-duration:18s}
+@keyframes rwfly{0%{transform:translate(0,40vh) rotate(-12deg);opacity:0}4%{opacity:1}40%{transform:translate(110vw,6vh) rotate(-12deg);opacity:1}41%,100%{opacity:0;transform:translate(110vw,6vh) rotate(-12deg)}}
+.rw-fighter .bolt{animation:rwbolt .5s linear infinite}
+@keyframes rwbolt{0%{transform:translateX(0);opacity:1}100%{transform:translateX(120px);opacity:0}}
+.rw-emblem{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.12em;margin-right:.18em}
+
+/* Lichtschwert-Linien */
+.tabs button[aria-selected=true]::after,.tab[aria-selected=true]::after{content:"";position:absolute;left:12%;right:12%;bottom:-7px;height:3px;border-radius:3px;background:#fff;
+  box-shadow:0 0 4px 1px var(--rw-saber,#4cc3ff),0 0 12px 3px var(--rw-saber,#4cc3ff)}
+.tabs button,.tab{position:relative}
+.card .rw-saber{position:absolute;left:14px;top:-2px;height:4px;width:0;border-radius:4px;background:#fff;pointer-events:none;z-index:2;
+  box-shadow:0 0 4px 1px var(--rw-saber,#4cc3ff),0 0 14px 4px var(--rw-saber,#4cc3ff);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.card .rw-saber::before{content:"";position:absolute;left:-14px;top:-3px;width:16px;height:10px;border-radius:2px;background:linear-gradient(#d9dde3,#6d737e);box-shadow:inset -3px 0 0 #2a2e35}
+.card:hover .rw-saber,.card:focus-within .rw-saber{width:calc(100% - 40px)}
+.card .rw-saber{opacity:0;transition:width .35s cubic-bezier(.2,.8,.2,1),opacity .1s}
+.card:hover .rw-saber,.card:focus-within .rw-saber{opacity:1}
+
+/* Hologramm-Symbole auf den Kacheln */
+.ico{position:relative;overflow:visible}
+.card:hover .ico{filter:drop-shadow(0 0 8px rgba(92,200,255,.6))}
+
+/* ---------- Reiter: Konsolenleiste ---------- */
+.tabs{background:linear-gradient(#2a2f3a,#14171d)!important;border:1px solid var(--rw-edge2)!important;border-radius:6px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 4px #0a0c10,0 18px 40px -10px rgba(0,0,0,.9)!important}
+.tabs button,.tab{font-family:Orbitron,sans-serif!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px!important;
+  color:#c9ced8!important;border-radius:3px!important;background:transparent!important}
+.tabs button:hover,.tab:hover{background:#2f3542!important;color:#fff!important}
+.tabs button[aria-selected=true],.tab[aria-selected=true]{background:linear-gradient(#ffdd55,#eaa90e)!important;color:#000!important;box-shadow:0 0 16px rgba(255,210,31,.35),inset 0 -2px 0 rgba(0,0,0,.25)!important}
+.tabs .n,.tab .n{font-family:"Share Tech Mono",monospace!important;background:#07090d!important;color:var(--rw-red)!important;border-radius:2px!important;border:1px solid #3a1612;text-shadow:0 0 6px rgba(255,75,58,.7)}
+.tabs button[aria-selected=true] .n,.tab[aria-selected=true] .n{color:var(--rw-yellow)!important;border-color:#000;text-shadow:0 0 6px rgba(255,210,31,.7)}
+
+/* Filter-Knöpfe (Academy) */
+.filters span{color:var(--rw-mut)!important;text-shadow:none!important;font-family:"Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+.chip{font-family:"Share Tech Mono",monospace!important;text-transform:uppercase;letter-spacing:.06em;border-radius:3px!important;
+  background:#15181e!important;color:#d6dae2!important;border:1px solid var(--rw-edge2)!important}
+.chip[aria-pressed=true]{background:#2b2405!important;color:var(--rw-yellow)!important;border-color:var(--rw-yellow)!important}
+
+/* Einleitungstexte */
+.intro{color:#d3d8e1!important;text-shadow:none!important;font-family:"Share Tech Mono",ui-monospace,monospace;letter-spacing:.02em}
+.intro::before{background:none!important;content:"▶"!important;color:var(--rw-yellow);width:auto!important;height:auto!important;font-size:14px}
+.intro b{color:var(--rw-yellow)!important}
+.empty{color:#d3d8e1!important}
+.sec-title{font-family:Orbitron,sans-serif!important;color:var(--rw-yellow)!important;text-transform:uppercase;letter-spacing:.06em;font-size:19px!important}
+
+/* ---------- Kacheln: Cockpit-Konsolen ---------- */
+.card{background:linear-gradient(180deg,#20242d 0,#171a21 60px)!important;color:var(--rw-text)!important;border-radius:6px!important;
+  border:1px solid var(--rw-edge)!important;padding-top:28px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 3px #090b0f,0 16px 34px -16px rgba(0,0,0,.95)!important}
+.card::before{content:"";position:absolute;left:10px;right:10px;top:8px;height:8px;pointer-events:none;border-radius:1px;
+  background:linear-gradient(90deg,var(--rw-red) 0 6px,transparent 6px 10px,var(--rw-amber) 10px 16px,transparent 16px 20px,var(--rw-green) 20px 26px,transparent 26px 34px,
+    repeating-linear-gradient(90deg,#3a404c 0 2px,transparent 2px 5px) 34px 0/calc(100% - 34px) 100% no-repeat)}
+.card::after{background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,210,31,.10),transparent 45%)!important}
+.card:hover{border-color:var(--rw-yellow)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 3px #090b0f,0 0 26px -4px rgba(255,210,31,.35),0 22px 40px -18px rgba(0,0,0,.95)!important}
+.card h3{font-family:Orbitron,"Nunito Sans",sans-serif!important;font-weight:700!important;font-variation-settings:normal!important;font-size:18px!important;line-height:1.25!important;letter-spacing:.02em;color:#fff!important}
+.card h3 a{color:#fff!important}
+.card .sec{font-family:"Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--rw-amber)!important}
+.card p{color:#cfd4dd!important}
+.ico{border-radius:50%!important;background:radial-gradient(circle,#1b2a22 0,#0a0f0c 70%)!important;
+  box-shadow:0 0 0 2px #090b0f,0 0 0 3px var(--rw-edge2),inset 0 0 14px rgba(93,255,154,.25)!important}
+.ico::before,.ico::after{color:var(--rw-yellow)!important;content:"+"!important}
+.tags span{font-family:"Share Tech Mono",monospace!important;letter-spacing:.03em;border-radius:2px!important;background:#0c0e13!important;color:#d3d8e1!important;border:1px solid var(--rw-edge)}
+.tags span.ki{color:var(--rw-green)!important;border-color:rgba(93,255,154,.45)}
+.tags span.lv{color:var(--rw-blue)!important;border-color:rgba(92,200,255,.45)}
+.tags span.new{color:var(--rw-amber)!important;border-color:rgba(255,173,31,.5)}
+.tags span.done{background:#0d2a1a!important;color:var(--rw-green)!important;border-color:var(--rw-green)}
+.go{font-family:Orbitron,sans-serif!important;text-transform:uppercase;letter-spacing:.06em;font-size:13px!important;border-radius:3px!important;
+  background:#0c0e13!important;color:var(--rw-yellow)!important;box-shadow:inset 0 0 0 1px rgba(255,210,31,.6)!important}
+.go::after{color:var(--rw-yellow)!important}
+.card:hover .go{background:var(--rw-yellow)!important;color:#000!important}
+.card:hover .go::after{color:#000!important}
+.card .pair{border-radius:3px!important;background:#0c0e13!important;border:1px dashed rgba(255,210,31,.55)!important;color:var(--rw-yellow)!important;font-family:"Share Tech Mono",monospace}
+.ribbon{font-family:Orbitron,sans-serif!important;background:var(--rw-red)!important;border-radius:2px 0 0 2px!important;box-shadow:0 0 12px rgba(255,75,58,.6)!important}
+
+/* ---------- Weltall unter dem Kopf (Startseite) ---------- */
+.cosmos{background:var(--rw-space)!important}
+.cosmos .neb{display:none!important}
+.cosmos .pl{filter:saturate(.35) brightness(.75) contrast(1.1)}
+.cosmos .pl.p3,.cosmos .pl.p4{display:none}
+.ground{display:none!important}
+footer{padding-bottom:60px!important;color:var(--rw-mut)!important}
+footer p{background:#0c0e13!important;border:1px solid var(--rw-edge)!important;border-radius:4px!important;font-family:"Share Tech Mono",monospace;font-weight:400!important;color:var(--rw-mut)!important}
+footer .tip{background:#15181e!important;color:#d3d8e1!important;border:1px solid var(--rw-edge);border-radius:4px!important;box-shadow:none!important}
+
+/* Academy: helle Landschaft aus, Kopf-Rundung schwarz */
+.surface{display:none!important}
+footer{background:transparent!important}
+
+/* Sternenfeld hinter allem (retro-weltraum.js) */
+#rw-stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+header,.tabbar,main,#panels,footer{position:relative}
+
+/* Fortschrittsbalken oben (Scroll-Effekte) */
+.lw-scrollbar{height:4px!important;top:3px!important;left:22px!important;background:#fff!important;border-radius:4px;box-shadow:0 0 4px 1px #4cc3ff,0 0 14px 4px #4cc3ff!important}
+.lw-scrollrocket{display:none!important}
+.rw-hilt{position:fixed;left:0;top:0;width:24px;height:10px;z-index:9992;pointer-events:none;border-radius:2px;background:linear-gradient(#e3e6eb,#5f6570);box-shadow:inset -4px 0 0 #2a2e35,inset 6px 0 0 #9aa0aa}
+
+/* Tour (Academy) als Funk-Konsole */
+html .driver-popover.lw-tour{background:#14171d!important;border:1px solid var(--rw-yellow)!important;border-radius:6px!important;color:var(--rw-text)!important;box-shadow:0 0 30px rgba(255,210,31,.25)!important}
+html .driver-popover.lw-tour .driver-popover-title{font-family:Orbitron,sans-serif!important;font-size:18px!important;color:var(--rw-yellow)!important}
+html .driver-popover.lw-tour .driver-popover-description{color:#dfe3ea!important}
+html .driver-popover.lw-tour .driver-popover-progress-text{color:var(--rw-mut)!important;font-family:"Share Tech Mono",monospace}
+html .driver-popover.lw-tour .driver-popover-footer button{background:#232833!important;color:#fff!important;border:1px solid var(--rw-edge2)!important;border-radius:3px!important}
+html .driver-popover.lw-tour .driver-popover-next-btn{background:var(--rw-yellow)!important;color:#000!important}
+html .driver-popover.lw-tour .driver-popover-arrow{border-color:#14171d}
+html .driver-popover.lw-tour .driver-popover-arrow-side-bottom{border-bottom-color:transparent;border-left-color:transparent;border-right-color:transparent}
+
+/* Warp-Reise: schwarzer Raum statt Nachtblau */
+#warp{background:radial-gradient(circle at var(--wx,50%) var(--wy,50%),#10131a,#000 70%)!important}
+
+/* ---------- Lauftext-Intro (Kino-Vorspann) ---------- */
+#rw-crawl{position:fixed;inset:0;z-index:9998;background:#000;overflow:hidden;color:var(--rw-yellow);cursor:pointer;animation:rwfadeIn .6s ease both}
+#rw-crawl canvas{position:absolute;inset:0;width:100%;height:100%}
+#rw-crawl .pre{position:absolute;inset:0;display:grid;place-content:center;padding:0 max(8vw,calc(50vw - 420px));text-align:left;color:#4fc3ff;font:400 clamp(20px,3.2vw,34px)/1.4 "Nunito Sans",system-ui,sans-serif;max-width:none;opacity:0;animation:rwpre 5s ease forwards}
+@keyframes rwpre{12%,78%{opacity:1}100%{opacity:0}}
+#rw-crawl .logo{position:absolute;inset:0;display:grid;place-content:center;text-align:center;opacity:0;animation:rwlogo 7s cubic-bezier(.25,0,.6,1) 5s forwards}
+#rw-crawl .logo b{display:block;font:900 clamp(54px,13vw,170px)/.92 Orbitron,sans-serif;color:transparent;-webkit-text-stroke:3px var(--rw-yellow);letter-spacing:.04em;text-transform:uppercase}
+@supports not (-webkit-text-stroke:1px #000){#rw-crawl .logo b{color:var(--rw-yellow)}}
+@keyframes rwlogo{0%{opacity:1;transform:scale(1.6)}85%{opacity:1}100%{opacity:0;transform:scale(.05)}}
+#rw-crawl .stage{opacity:0;animation:rwshow 1s ease 10s forwards;position:absolute;inset:0;perspective:320px;perspective-origin:50% 40%;overflow:hidden}
+#rw-crawl .roll{position:absolute;left:50%;top:40%;width:min(620px,78vw);margin-left:calc(min(620px,78vw) / -2);transform-origin:50% 0;transform:rotateX(30deg) translateY(62vh);animation:rwroll var(--rw-t,40s) linear 10s forwards}
+#rw-crawl .roll h2{font:900 clamp(26px,5vw,52px)/1.1 Orbitron,sans-serif;text-align:center;margin:0 0 .4em;text-transform:uppercase;letter-spacing:.06em}
+#rw-crawl .roll .ep{display:block;font:700 clamp(16px,2.6vw,26px) Orbitron,sans-serif;letter-spacing:.2em;margin-bottom:.4em}
+#rw-crawl .roll p{font:800 clamp(18px,2.8vw,30px)/1.45 "Nunito Sans",system-ui,sans-serif;text-align:justify;hyphens:auto;margin:0 0 1em}
+#rw-crawl .skip{position:absolute;right:16px;bottom:16px;z-index:2;font:700 14px "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.1em;
+  background:rgba(0,0,0,.7);color:var(--rw-yellow);border:1px solid var(--rw-yellow);border-radius:3px;padding:10px 16px;cursor:pointer}
+#rw-crawl .skip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#rw-crawl.out{animation:rwfadeOut .7s ease forwards}
+@keyframes rwroll{from{transform:rotateX(30deg) translateY(62vh)}to{transform:rotateX(30deg) translateY(-150vh)}}
+@keyframes rwfadeIn{from{opacity:0}}
+@keyframes rwshow{to{opacity:1}}
+@keyframes rwfadeOut{to{opacity:0;visibility:hidden}}
+.rw-replay{font:700 13px "Share Tech Mono",monospace!important;text-transform:uppercase;letter-spacing:.08em;background:#0c0e13!important;color:var(--rw-yellow)!important;
+  border:1px solid rgba(255,210,31,.5)!important;border-radius:3px!important;padding:8px 14px!important;cursor:pointer;margin:14px 6px 0}
+
+@media(prefers-reduced-motion:reduce){.rw-station *,.rw-fleet{animation:none!important}.rw-fleet{display:none}}
+@media(max-width:600px){h1 em{-webkit-text-stroke-width:1.5px}.tabs button,.tab{font-size:12.5px!important}.card h3{font-size:17px!important}}
+/* Startseite: Titel etwas kleiner, damit er nicht in die Station läuft */
+.hero h1{font-size:clamp(34px,5vw,62px)!important}
+.hero h1 .h1a{font-size:clamp(18px,3vw,38px)!important}
+.academy-cta{max-width:100%}
+/* Kein Ringplanet mehr im Hintergrund */
+.cosmos .pl.p1{display:none!important}
+/* Academy: großes Wort etwas kleiner, damit es die Station nicht berührt */
+h1:has(.h1a) em{font-size:clamp(46px,7.4vw,100px)!important}
+.hero h1:not(:has(.h1a)) em{font-size:1em!important;padding:0!important}
