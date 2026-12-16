@@ -434,7 +434,7 @@
     const PANEL = new T.MeshStandardMaterial({ color: 0x1b2f6b, metalness: 0.3, roughness: 0.4, emissive: 0x0a1640, emissiveIntensity: 0.6 });
     function station(color, big) {
       const g = new T.Group(), glow = new T.MeshBasicMaterial({ color }), seg = low ? 40 : 72;
-      g.add(new T.Mesh(new T.SphereGeometry(1, 24, 16), MET));
+      /* Nabe als flache Trommel (keine Kugel, damit nichts an eine Kampfstation erinnert) */ { const hub = new T.Mesh(new T.CylinderGeometry(1.1, 1.1, 1.3, 20), MET); hub.rotation.x = Math.PI / 2; g.add(hub); const band = new T.Mesh(new T.CylinderGeometry(1.13, 1.13, 0.25, 20, 1, true), glow); band.rotation.x = Math.PI / 2; g.add(band); }
       const ring = new T.Group(); ring.add(new T.Mesh(new T.TorusGeometry(2.7, 0.3, 12, seg), MET));
       const w1 = new T.Mesh(new T.TorusGeometry(2.7, 0.07, 6, seg), glow); w1.position.z = 0.27; ring.add(w1);
       const w2 = w1.clone(); w2.position.z = -0.27; ring.add(w2);

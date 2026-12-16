@@ -80,21 +80,10 @@ h1 .h1a{font-size:clamp(18px,3vw,38px)!important;color:var(--rw-text)!important;
 .academy-cta small{color:#3a2a00!important;font-family:"Nunito Sans",sans-serif;text-transform:none;letter-spacing:0}
 .academy-cta .arr{color:#000!important}
 
-/* Kampfstation statt Saturn (wird von retro-weltraum.js eingesetzt, selbst gezeichnet) */
-.rw-station{width:100%;height:100%;display:block;overflow:visible;cursor:pointer}
-.world>svg:not(.rw-station):not(.rw-planet),.scene>*:not(.rw-station):not(.rw-planet):not(.rw-crew){display:none!important}
+/* Altes Planetenbild ausblenden, Wald- und Seenplanet wird von retro-weltraum.js eingesetzt */
+.world>svg:not(.rw-planet),.scene>*:not(.rw-planet):not(.rw-crew){display:none!important}
 .world{max-width:460px!important}
 .scene{aspect-ratio:1}
-.rw-station .spin{animation:rwdrift 90s linear infinite}
-.rw-station .holo{animation:rwholo 4s steps(1) infinite}
-.rw-station .charge{opacity:0}
-.rw-station.fire .charge{animation:rwcharge 2.2s ease-in forwards}
-.rw-station.fire .beam{animation:rwbeam 2.2s ease-out forwards}
-.rw-station .beam{opacity:0}
-.rw-station .lamp{animation:rwlamp 3s ease-in-out infinite}
-.rw-station .lamp:nth-child(3n){animation-delay:-1s}.rw-station .lamp:nth-child(4n){animation-delay:-2s}
-.rw-station .scan{animation:rwscan 3.5s linear infinite}
-.rw-station text{font-family:"Share Tech Mono",ui-monospace,monospace}
 @keyframes rwdrift{to{transform:translateX(-120px)}}
 @keyframes rwholo{0%,92%,96%{opacity:1}94%,98%{opacity:.4}}
 @keyframes rwcharge{0%{opacity:0}30%,70%{opacity:1}100%{opacity:0}}
@@ -220,29 +209,29 @@ html .driver-popover.lw-tour .driver-popover-arrow-side-bottom{border-bottom-col
 /* ---------- Lauftext-Intro (Kino-Vorspann) ---------- */
 #rw-crawl{position:fixed;inset:0;z-index:9998;background:#000;overflow:hidden;color:var(--rw-yellow);cursor:pointer;animation:rwfadeIn .6s ease both}
 #rw-crawl canvas{position:absolute;inset:0;width:100%;height:100%}
-#rw-crawl .pre{position:absolute;inset:0;display:grid;place-content:center;padding:0 max(8vw,calc(50vw - 420px));text-align:left;color:#4fc3ff;font:400 clamp(20px,3.2vw,34px)/1.4 "Nunito Sans",system-ui,sans-serif;max-width:none;opacity:0;animation:rwpre 5s ease forwards}
+#rw-crawl .pre{position:absolute;inset:0;display:grid;place-content:center;padding:0 8vw;text-align:center;color:#5dff9a;font:400 clamp(18px,2.6vw,28px)/1.4 "Share Tech Mono",ui-monospace,monospace;letter-spacing:.06em;max-width:none;opacity:0;animation:rwpre 5s ease forwards}
 @keyframes rwpre{12%,78%{opacity:1}100%{opacity:0}}
 #rw-crawl .logo{position:absolute;inset:0;display:grid;place-content:center;text-align:center;opacity:0;animation:rwlogo 7s cubic-bezier(.25,0,.6,1) 5s forwards}
 #rw-crawl .logo b{display:block;font:900 clamp(54px,13vw,170px)/.92 Orbitron,sans-serif;color:transparent;-webkit-text-stroke:3px var(--rw-yellow);letter-spacing:.04em;text-transform:uppercase}
 @supports not (-webkit-text-stroke:1px #000){#rw-crawl .logo b{color:var(--rw-yellow)}}
-@keyframes rwlogo{0%{opacity:1;transform:scale(1.6)}85%{opacity:1}100%{opacity:0;transform:scale(.05)}}
-#rw-crawl .stage{opacity:0;animation:rwshow 1s ease 10s forwards;position:absolute;inset:0;perspective:320px;perspective-origin:50% 40%;overflow:hidden}
-#rw-crawl .roll{position:absolute;left:50%;top:40%;width:min(620px,78vw);margin-left:calc(min(620px,78vw) / -2);transform-origin:50% 0;transform:rotateX(30deg) translateY(62vh);animation:rwroll var(--rw-t,40s) linear 10s forwards}
+@keyframes rwlogo{0%{opacity:0;transform:scale(.6)}20%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+#rw-crawl .stage{opacity:0;animation:rwshow 1s ease 10s forwards;position:absolute;left:50%;top:50%;width:min(700px,90vw);height:min(66vh,520px);transform:translate(-50%,-50%);overflow:hidden;border:1px solid rgba(93,255,154,.45);border-radius:6px;background:rgba(3,10,6,.78);box-shadow:0 0 40px rgba(93,255,154,.15),inset 0 0 40px rgba(93,255,154,.08);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+#rw-crawl .roll{position:absolute;left:0;right:0;top:0;padding:0 28px;transform:translateY(min(66vh,520px));animation:rwroll var(--rw-t,40s) linear 10s forwards}
 #rw-crawl .roll h2{font:900 clamp(26px,5vw,52px)/1.1 Orbitron,sans-serif;text-align:center;margin:0 0 .4em;text-transform:uppercase;letter-spacing:.06em}
 #rw-crawl .roll .ep{display:block;font:700 clamp(16px,2.6vw,26px) Orbitron,sans-serif;letter-spacing:.2em;margin-bottom:.4em}
-#rw-crawl .roll p{font:800 clamp(18px,2.8vw,30px)/1.45 "Nunito Sans",system-ui,sans-serif;text-align:justify;hyphens:auto;margin:0 0 1em}
+#rw-crawl .roll p{font:600 clamp(17px,2.2vw,22px)/1.55 "Share Tech Mono",ui-monospace,monospace;color:#c9ffd9;text-align:left;margin:0 0 1em}
 #rw-crawl .skip{position:absolute;right:16px;bottom:16px;z-index:2;font:700 14px "Share Tech Mono",monospace;text-transform:uppercase;letter-spacing:.1em;
   background:rgba(0,0,0,.7);color:var(--rw-yellow);border:1px solid var(--rw-yellow);border-radius:3px;padding:10px 16px;cursor:pointer}
 #rw-crawl .skip:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #rw-crawl.out{animation:rwfadeOut .7s ease forwards}
-@keyframes rwroll{from{transform:rotateX(30deg) translateY(62vh)}to{transform:rotateX(30deg) translateY(-150vh)}}
+@keyframes rwroll{to{transform:translateY(-100%)}}
 @keyframes rwfadeIn{from{opacity:0}}
 @keyframes rwshow{to{opacity:1}}
 @keyframes rwfadeOut{to{opacity:0;visibility:hidden}}
 .rw-replay{font:700 13px "Share Tech Mono",monospace!important;text-transform:uppercase;letter-spacing:.08em;background:#0c0e13!important;color:var(--rw-yellow)!important;
   border:1px solid rgba(255,210,31,.5)!important;border-radius:3px!important;padding:8px 14px!important;cursor:pointer;margin:14px 6px 0}
 
-@media(prefers-reduced-motion:reduce){.rw-station *,.rw-fleet{animation:none!important}.rw-fleet{display:none}}
+@media(prefers-reduced-motion:reduce){.rw-fleet{animation:none!important;display:none}}
 @media(max-width:600px){h1 em{-webkit-text-stroke-width:1.5px}.tabs button,.tab{font-size:12.5px!important}.card h3{font-size:17px!important}}
 /* Startseite: Titel etwas kleiner, damit er nicht in die Station läuft */
 .hero h1{font-size:clamp(34px,5vw,62px)!important}
