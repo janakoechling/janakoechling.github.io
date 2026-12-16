@@ -290,13 +290,4 @@ h1:has(.h1a) em{font-size:clamp(46px,7.4vw,100px)!important}
 .rw-bubble.on{opacity:1;transform:translate(-50%,-6px)}
 @media(max-width:760px){.world{max-width:280px!important;margin-bottom:34px!important}}
 
-/* Lord Kragor (Gegenspieler bei „nichts gefunden“) */
-.rw-kragor{position:fixed;right:16px;bottom:16px;z-index:9000;display:flex;align-items:flex-end;gap:10px;max-width:min(420px,94vw);
-  transform:translateY(130%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s;pointer-events:none}
-.rw-kragor.on{transform:none;opacity:1;pointer-events:auto}
-.rw-kragor svg{width:96px;flex:none;filter:drop-shadow(0 0 16px rgba(255,59,48,.35))}
-.rw-kragor .visor{animation:rwlamp 1.2s ease-in-out infinite}
-.rw-kragor p{margin:0 0 30px;background:#120a10;color:#f3e9ee;border:1px solid #ff3b30;border-radius:6px;padding:10px 32px 10px 12px;font:600 15px/1.4 "Nunito Sans",system-ui,sans-serif;box-shadow:0 0 24px rgba(255,59,48,.3)}
-.rw-kragor p b{display:block;color:#ff6b5f;font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:.05em}
-.rw-kragor button{position:absolute;right:6px;bottom:58px;border:0;background:none;color:#f3e9ee;font-size:16px;cursor:pointer;padding:4px}
 @media(prefers-reduced-motion:reduce){.rw-planet *,.rw-hero *,.rw-kragor *{animation:none!important}}

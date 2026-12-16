@@ -2906,7 +2906,7 @@ const Panic={iv:null,left:PANIC_SEC,
 function remindPop(){const r=ALL[curRoom()],st=r&&r.stages[curStage()];if(!st||!st.reminder||$(".remindmodal"))return;
   const m=document.createElement("div");m.className="modal remindmodal";m.innerHTML='<div class="card box remindbox" role="alertdialog" aria-modal="true"><p class="mission">💡 Remember!</p><div class="remind">'+st.reminder+'</div><button class="btn" id="rmOk">OK, got it!</button></div>';
   document.body.appendChild(m);const b=$("#rmOk",m);setTimeout(()=>b.focus(),300);b.onclick=()=>{Sfx.click();m.remove();};m.addEventListener("click",e=>{if(e.target===m)m.remove();});}
-function onFailed(msg){setTimeout(remindPop,650);
+function onFailed(msg){try{window.RWKragor&&RWKragor.show()}catch(e){}setTimeout(remindPop,650);
   if(RV()){Sfx.bad();setFace("laugh");const fb=$("#fb");if(fb){fb.className="feedback bad";fb.textContent=msg+" (Replay: no penalty – try again!)";}const tk=$("#task");if(tk){tk.classList.remove("denied");void tk.offsetWidth;tk.classList.add("denied");}return;}
   S.wrongs++;S.stageWrongs=(S.stageWrongs||0)+1;S.points-=PTS.wrong;
   const l=LOCK_SEC;S.lockUntil=Date.now()+l*1000;lockMsg=msg;save();Sfx.bad();setFace("laugh");setTimeout(()=>say(pick(C.taunts.wrong)),400);
@@ -3826,5 +3826,6 @@ if(location.hash==="#film"||location.hash==="#winfilm"){const wf=location.hash==
 
 </script>
 <script>document.getElementById('logo').innerHTML=window.ART.logo();document.getElementById('skyline').innerHTML=window.ART.skyline();</script>
+<script src="/lib/kragor.js" defer></script>
 </body>
 </html>
