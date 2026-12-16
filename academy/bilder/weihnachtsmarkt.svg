@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Verschneiter Weihnachtsmarkt am Abend mit leuchtenden Buden">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1736"/><stop offset=".55" stop-color="#27325e"/><stop offset="1" stop-color="#5b4a6e"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset=".4" stop-color="#ff9e3d" stop-opacity=".35"/><stop offset="1" stop-color="#ff9e3d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#c9d4ec"/></linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4b2a"/><stop offset="1" stop-color="#5a2d18"/></linearGradient>
+  <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0"/><stop offset="1" stop-color="#ffab45"/></linearGradient>
+  <g id="booth">
+    <rect x="-90" y="-110" width="180" height="120" fill="url(#wood)"/>
+    <rect x="-74" y="-92" width="148" height="66" fill="url(#win)"/>
+    <path d="M-74 -92h148v10h-148z" fill="#c23a2b"/>
+    <path d="M-74 -82l18 10 18-10 18 10 18-10 18 10 18-10 18 10 18-10 18 10v-10h-148z" fill="#e8e0d0"/>
+    <path d="M-108 -110L0 -178L108 -110z" fill="#6b3a20"/>
+    <path d="M-112 -108L0 -182L112 -108L100 -104L0 -168L-100 -104z" fill="url(#snow)"/>
+    <rect x="-90" y="-26" width="180" height="14" fill="#4a2414"/>
+    <path d="M-82 -26q20 -12 40 0" stroke="#ffe8b0" stroke-width="3" fill="none"/>
+    <circle cx="-52" cy="-50" r="9" fill="#c23a2b"/><circle cx="-30" cy="-46" r="8" fill="#2f7a4a"/><circle cx="40" cy="-50" r="10" fill="#d99a2b"/>
+    <path d="M10 -60h24v28h-24z" fill="#a7552c"/>
+  </g>
+  <g id="bulb"><circle r="5" fill="#ffd27a"/><circle r="14" fill="url(#glow)"/></g>
+  <g id="tree"><path d="M0 -150L52 -40H-52z M0 -110L64 0H-64z" fill="#1f4d3a"/><path d="M0 -150L30 -86L0 -92L-30 -86z" fill="#eef3ff" opacity=".85"/><rect x="-8" y="0" width="16" height="22" fill="#4a2414"/></g>
+</defs>
+<rect width="1200" height="630" fill="url(#sky)"/>
+<g fill="#fff" opacity=".85"><circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="120" r="1.2"/><circle cx="330" cy="40" r="1.8"/><circle cx="520" cy="90" r="1.2"/><circle cx="700" cy="50" r="1.6"/><circle cx="860" cy="110" r="1.3"/><circle cx="1010" cy="70" r="1.8"/><circle cx="1130" cy="130" r="1.2"/></g>
+<path d="M980 70l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" fill="#ffe7a8"/>
+<circle cx="992" cy="100" r="70" fill="url(#glow)" opacity=".7"/>
+<!-- Dächer der Altstadt -->
+<path d="M0 330l60-60 60 60v-30l50-50 50 50v40l70-70 70 70v-20l60-60 60 60v30l50-40 50 40v-40l70-70 70 70v20l60-50 60 50v-30l60-60 60 60v30l70-70 70 70V630H0z" fill="#1a1d3a"/>
+<g fill="#ffcf6e" opacity=".85"><rect x="80" y="320" width="14" height="18"/><rect x="230" y="300" width="14" height="18"/><rect x="380" y="320" width="14" height="18"/><rect x="560" y="310" width="14" height="18"/><rect x="760" y="300" width="14" height="18"/><rect x="900" y="320" width="14" height="18"/><rect x="1080" y="310" width="14" height="18"/></g>
+<!-- Kirchturm -->
+<path d="M600 160l24 70v120h-48V230z" fill="#151834"/><circle cx="600" cy="250" r="10" fill="#ffe2a0"/>
+<!-- Lichterketten -->
+<path d="M0 360Q300 420 600 360T1200 360" stroke="#2b2433" stroke-width="2" fill="none"/>
+<g><use href="#bulb" x="60" y="371"/><use href="#bulb" x="160" y="386"/><use href="#bulb" x="260" y="393"/><use href="#bulb" x="360" y="390"/><use href="#bulb" x="460" y="380"/><use href="#bulb" x="560" y="364"/><use href="#bulb" x="660" y="356"/><use href="#bulb" x="760" y="341"/><use href="#bulb" x="860" y="333"/><use href="#bulb" x="960" y="336"/><use href="#bulb" x="1060" y="346"/><use href="#bulb" x="1160" y="356"/></g>
+<!-- Boden -->
+<path d="M0 520Q600 470 1200 520V630H0z" fill="url(#snow)"/>
+<use href="#tree" x="80" y="520" transform="scale(1)"/>
+<use href="#tree" x="1120" y="525"/>
+<use href="#booth" x="270" y="540"/>
+<use href="#booth" x="600" y="525" transform="translate(600 525) scale(1.15) translate(-600 -525)"/>
+<use href="#booth" x="930" y="540"/>
+<circle cx="600" cy="460" r="200" fill="url(#glow)" opacity=".45"/>
+<circle cx="270" cy="470" r="140" fill="url(#glow)" opacity=".35"/>
+<circle cx="930" cy="470" r="140" fill="url(#glow)" opacity=".35"/>
+<path d="M0 560Q300 540 600 565T1200 555V630H0z" fill="#eef2fb"/>
+<!-- Schneeflocken -->
+<g fill="#fff"><circle cx="40" cy="200" r="3"/><circle cx="150" cy="260" r="2"/><circle cx="250" cy="180" r="3.5"/><circle cx="340" cy="240" r="2.4"/><circle cx="430" cy="150" r="3"/><circle cx="500" cy="280" r="2"/><circle cx="690" cy="220" r="3"/><circle cx="780" cy="160" r="2.2"/><circle cx="840" cy="250" r="3.4"/><circle cx="950" cy="210" r="2"/><circle cx="1060" cy="250" r="3"/><circle cx="1160" cy="190" r="2.4"/><circle cx="120" cy="440" r="2.5"/><circle cx="420" cy="430" r="3"/><circle cx="760" cy="440" r="2.6"/><circle cx="1080" cy="430" r="3"/></g>
+</svg>

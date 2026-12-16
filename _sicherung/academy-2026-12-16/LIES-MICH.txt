@@ -1,0 +1,4 @@
+Sicherung der Lerngalaxie Academy (academy/index.html) vom 16.12.2026 – Stand VOR dem 3D-Relaunch.
+Zurückholen: Datei index.html aus diesem Ordner nach academy/index.html kopieren und committen.
+(Der Ordner beginnt mit "_" und wird von GitHub Pages nicht veröffentlicht.)
+Zusätzlich liegt jeder alte Stand in der Git-Historie (Commit 378c71b).
