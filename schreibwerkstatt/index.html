@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script src="/lib/lw-gate.js?v=2" data-mode="hash"></script><script src="/warp-in.js?v=5"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schreibwerkstatt · Meine Lerngalaxie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhige Schreibwerkstatt – warmes Papier, Tinte, Rotstift mit Herz
+   IDEA: Abgeben wie auf ein Blatt, zurück kommt eine Randkorrektur mit Ampel
+   COLOUR/TYPE: Papier #fbf6ec, Tintenblau, Korrekturrot, Ampelfarben; Fraunces + Nunito Sans + Caveat für „Handschrift“ */
+:root{--paper:#fbf6ec;--sheet:#fffdf8;--ink:#1c2a4a;--blue:#2747a8;--blue2:#e7ecfb;--red:#d23c3c;--mut:#6b7387;--line:#e8dfcd;
+  --green:#2f9e5b;--yellow:#e0a106;--rd:#d64545;--sh:0 10px 30px rgba(28,42,74,.10)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;
+  background:radial-gradient(900px 400px at 90% -10%,rgba(39,71,168,.08),transparent 60%),var(--paper)}
+.wrap{max-width:980px;margin:0 auto;padding:18px max(4vw,16px) 60px}
+a{color:var(--blue)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{font-weight:800;text-decoration:none}
+.pill{border:2px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 14px;font:700 14px "Nunito Sans";color:var(--ink);cursor:pointer}
+h1{font:700 clamp(32px,5vw,52px)/1.05 Fraunces,serif;margin:26px 0 6px;letter-spacing:-.01em}
+h1 .hand{font-family:Caveat,cursive;color:var(--red);font-size:.8em;display:inline-block;transform:rotate(-4deg);margin-left:6px}
+h2{font:700 26px/1.2 Fraunces,serif;margin:0 0 10px}
+h3{font:700 19px/1.3 Fraunces,serif;margin:0 0 6px}
+.lede{color:var(--mut);max-width:640px;margin:0 0 20px}
+.sheet{background:var(--sheet);border-radius:18px;box-shadow:var(--sh);padding:clamp(18px,3vw,30px);margin:18px 0;position:relative;
+  background-image:linear-gradient(transparent 31px,rgba(39,71,168,.06) 32px);background-size:100% 32px}
+.sheet.plain{background-image:none}
+.sheet::before{display:none}
+.sheet.plain::before{display:none}
+label{font-weight:800;display:block;margin:12px 0 4px}
+small,.muted{color:var(--mut)}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+textarea{resize:vertical;min-height:140px;line-height:1.6}
+textarea.essay{min-height:340px;font-size:18px;background:#fff linear-gradient(transparent 28px,#eef1f8 29px);background-size:100% 29.8px;line-height:29.8px;padding-top:4px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--blue);color:#fff;font:800 17px "Nunito Sans";cursor:pointer;box-shadow:0 4px 0 #18307a;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #18307a}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.red{background:var(--red);box-shadow:0 4px 0 #8e2222}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.codebox{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.qr{width:200px;background:#fff;border-radius:12px;padding:6px;box-shadow:var(--sh)}
+.qr svg{display:block;width:100%}
+.bigcode{font:700 clamp(40px,7vw,64px)/1 Fraunces,serif;letter-spacing:.12em;color:var(--blue)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:800 15px "Nunito Sans";cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button#tNew{background:#22a55a;color:#fff;border-color:#22a55a;box-shadow:0 4px 12px rgba(34,165,90,.35)}
+.tabs button#tNew:hover{background:#1c8f4d;border-color:#1c8f4d}
+.tabs button#tNew[aria-selected=true]{background:#178043;border-color:#0f5c30;box-shadow:0 0 0 3px rgba(34,165,90,.3)}
+.crits{display:grid;gap:6px}
+.crits label{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:0;padding:8px 10px;border-radius:10px;background:#fff;border:2px solid var(--line)}
+.crits input{width:auto;margin-top:5px}
+.count{font:700 14px "Nunito Sans";color:var(--mut);text-align:right;margin-top:4px}
+.count.ok{color:var(--green)}
+.photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.photos figure{margin:0;position:relative;width:90px;height:120px;border-radius:10px;overflow:hidden;box-shadow:var(--sh)}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:26px;height:26px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.hint{background:var(--blue2);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:15px}
+.err{background:#fde8e8;color:#8e2222;border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:700}
+.lw-setup{background:#fff4d6;border:2px dashed var(--yellow);border-radius:14px;padding:14px 16px;margin:16px 0}
+/* Ladeanimation: Stift schreibt */
+.working{text-align:center;padding:30px 10px}
+.pen{font-size:54px;display:inline-block;animation:write 1.2s ease-in-out infinite}
+@keyframes write{0%,100%{transform:translate(-30px,0) rotate(-10deg)}50%{transform:translate(30px,4px) rotate(8deg)}}
+.scribble{height:6px;width:180px;margin:6px auto 0;border-radius:6px;background:linear-gradient(90deg,var(--blue) 0 40%,transparent 40%);background-size:200% 100%;animation:scr 1.2s linear infinite}
+@keyframes scr{to{background-position:-200% 0}}
+/* Feedback */
+.fb-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.stamp{font-family:Caveat,cursive;font-size:30px;color:var(--red);transform:rotate(-3deg)}
+.crit{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px;border-radius:12px;background:#fff;border:2px solid var(--line);margin:8px 0}
+.dot{width:26px;height:26px;border-radius:50%;margin-top:2px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.dot.green{background:var(--green)}.dot.yellow{background:var(--yellow)}.dot.red{background:var(--rd)}
+.crit b{display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+.box{background:#fff;border-radius:14px;border:2px solid var(--line);padding:14px}
+.box ul{margin:6px 0 0;padding-left:20px}
+.errs{list-style:none;padding:0!important}
+.errs li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.errs s{color:var(--rd);text-decoration-thickness:2px}
+.errs b{color:var(--green)}
+.errs small{display:block}
+.fbgrid.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start;margin-top:14px}
+.fbtext{position:sticky;top:12px;z-index:1}
+.fbtext-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.fbtext-h h3{margin:0}
+.fbtext-h small{font-size:13.5px}
+.fbtext-b{white-space:pre-wrap;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16.5px;line-height:1.75;max-height:calc(100vh - 80px);overflow:auto;scroll-behavior:smooth}
+mark.q{background:transparent;color:inherit;border-radius:4px;padding:1px 0;transition:background .15s,box-shadow .15s;cursor:pointer}
+mark.q.bg-green{background:rgba(47,158,91,.13)}mark.q.bg-yellow{background:rgba(224,161,6,.16)}mark.q.bg-red{background:rgba(214,69,69,.13)}
+mark.q.bg-good{background:rgba(47,158,91,.13)}mark.q.bg-next{background:rgba(39,71,168,.11)}
+mark.q.err{text-decoration:underline wavy var(--rd);text-decoration-thickness:1.5px;text-underline-offset:4px}
+mark.q.on{background:#ffe27a!important;box-shadow:0 0 0 3px #ffc93c;text-decoration-color:var(--rd)}
+[data-q].linked{cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.crit[data-q].linked:hover,.crit.on{border-color:#ffc93c;box-shadow:0 0 0 3px rgba(255,201,60,.45)}
+li[data-q].linked{border-radius:8px;margin-left:-6px;padding-left:6px}
+li[data-q].linked:hover,li.on{background:#fff4c4}
+.pin{display:inline-block;font-size:12.5px;font-weight:800;color:var(--blue);background:var(--blue2);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.dontmiss{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:#fff6d6;border:2.5px solid #ffc93c;animation:dmPulse 2.2s ease-in-out 3}
+.dontmiss b{font-size:16px}
+.dontmiss button{border:0;border-radius:999px;padding:6px 14px;font:800 15px "Nunito Sans";cursor:pointer;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.dontmiss .g{background:var(--green)}.dontmiss .n{background:var(--blue)}.dontmiss .e{background:var(--rd)}.dontmiss .m{background:#7a4fd0}
+@keyframes dmPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}50%{box-shadow:0 0 0 8px rgba(255,201,60,.35)}}
+.box.good{border-color:#a9dcbc;background:#f3fbf6}.box.good h3{color:#1f7a45}
+.box.next{border-color:#b9c7f2;background:#f4f6fe}.box.next h3{color:var(--blue)}
+.box.flash{animation:boxFlash 1.4s ease-out}
+@keyframes boxFlash{0%,40%{box-shadow:0 0 0 5px #ffc93c}100%{box-shadow:0 0 0 0 rgba(255,201,60,0)}}
+.sheet.wide{width:min(1240px,calc(100vw - 40px));margin-left:calc(50% - min(620px,50vw - 20px))}
+@media (max-width:860px){.fbgrid.two{grid-template-columns:1fr}.fbtext{position:static}.fbtext-b{max-height:45vh}.sheet.wide{width:auto;margin-left:0}}
+@media print{.fbtext{position:static}.fbtext-b{max-height:none}.dontmiss{display:none}}
+.model{font-family:Caveat,cursive;font-size:24px;line-height:1.3;color:var(--blue)}
+.grade{display:inline-block;background:var(--ink);color:#fff;border-radius:10px;padding:4px 12px;font-weight:800}
+button.grade{border:0;font:inherit;font-weight:800;cursor:pointer}
+.gcov{display:inline-block;border:1.5px dashed #9aa3b8;background:#eef1f7;color:#4a5570;border-radius:10px;padding:3px 11px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.gcov:hover{background:#e2e7f2;border-color:#6c7a99}
+.fbq{display:inline-block;margin-left:8px;font-size:13.5px;font-weight:800;padding:2px 10px;border-radius:999px;background:#eef1f7;color:#4a5570;vertical-align:middle}
+.fbq.full{background:#fde8e8;color:#a32222}
+/* Lehrkraft-Ansicht */
+.subs{display:grid;gap:10px}
+.sub{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.sub summary{display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;list-style:none;font-weight:800}
+.sub summary::-webkit-details-marker{display:none}
+.lights{display:flex;gap:4px}
+.lights i{width:14px;height:14px;border-radius:50%}
+.lights .green{background:var(--green)}.lights .yellow{background:var(--yellow)}.lights .red{background:var(--rd)}
+.stu-text{white-space:pre-wrap;background:#fbfaf6;border-radius:10px;padding:12px;font-size:15px;max-height:340px;overflow:auto}
+.mine{display:grid;gap:10px}
+.mine-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mine-row .mine-open{flex:1;min-width:220px;justify-content:flex-start;text-align:left}
+.mine-row select{width:auto;min-width:140px;padding:8px 10px;font-size:14px;font-weight:700}
+.mine-del{border:2px solid #f1c4c4;background:#fff;color:#b42323;border-radius:12px;width:44px;height:44px;font-size:18px;cursor:pointer;flex:0 0 auto;transition:transform .15s,background .15s}
+.mine-del:hover{background:#fde8e8;transform:translateY(-1px)}.mine-del:active{transform:scale(.94)}
+.cls-tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--blue2);color:var(--blue);font:800 12.5px "Nunito Sans";margin-left:6px}
+.clsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.clsp{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:800 14px "Nunito Sans";color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.clsp[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.clsp small{opacity:.75;font-weight:800}
+.clsp.add{border-style:dashed;color:var(--blue)}
+.cls-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.lang-toggle{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.matbox{background:#f7f4ec;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.matbox summary{cursor:pointer;font-weight:800;display:flex;align-items:center;gap:8px}
+.dropz{display:flex;align-items:center;gap:12px;border:2.5px dashed #b9a6ff;background:#faf8ff;border-radius:12px;padding:12px 14px;margin:0 0 8px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.dropz:hover,.dropz:focus-visible{background:#f3efff;border-color:#8f74ff;outline:none}
+.dropz .dzi{font-size:28px;line-height:1}
+.dropz b{display:block;font-size:15px}
+.dropz small{color:#6b6880;font-size:13px}
+.matbox.dragon .dropz,.dropz.dragon{background:#ece6ff;border-color:#6d4cff;transform:scale(1.01)}
+.matbox.dragon{border-color:#8f74ff}
+.dropz.busy{opacity:.7;cursor:progress}
+.matview{white-space:pre-wrap;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;max-height:65vh;overflow:auto;font-size:15.5px;line-height:1.55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;z-index:50}
+@media (max-width:640px){.codebox{grid-template-columns:1fr}.qr{width:170px}}
+@media print{.top,.btns,.tabs,.noprint{display:none!important}.sheet{box-shadow:none;background-image:none}.sheet::before{display:none}body{background:#fff}details{display:block}details>*{display:block}}
+
+/* Erstellen-Knopf mit Rückmeldung (wie im Ideen-Board) */
+.btn.go{background:linear-gradient(180deg,#2fd06e,#16a34a);color:#fff;font-size:17px;padding:13px 26px;box-shadow:0 6px 18px rgba(22,163,74,.4);border:0}
+.btn.go:not(:disabled):hover{box-shadow:0 10px 26px rgba(22,163,74,.5);filter:brightness(1.05)}
+.btn.go.busy,.btn.go.done{cursor:default;opacity:1}
+.btn.go.busy{animation:gopulse 1s ease-in-out infinite}
+.btn.go.done{background:linear-gradient(180deg,#22c55e,#15803d);animation:gopop .45s cubic-bezier(.3,1.6,.5,1)}
+.btn .spin{display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-2px;border:3px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spn .7s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+@keyframes gopulse{0%,100%{box-shadow:0 6px 18px rgba(22,163,74,.4),0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 6px 18px rgba(22,163,74,.4),0 0 0 10px rgba(34,197,94,0)}}
+@keyframes gopop{0%{transform:scale(.94)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.btn.go.busy,.btn.go.done{animation:none}}
+.tgen{background:linear-gradient(135deg,#f4f0ff,#eef8ff);border:1.5px solid #d6ccff;border-radius:14px;padding:12px 14px;margin:4px 0 10px}
+.tgen .tgh{font-size:14.5px;margin-bottom:8px}
+.tgen .tgr{display:grid;grid-template-columns:2fr 1.4fr 1.2fr auto;gap:8px;align-items:end;margin-bottom:6px}
+.tgen .tgr label{margin:0;font-size:13.5px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.tgen .tgr .btn{min-height:42px;white-space:nowrap}
+.tgen #tgTasks{margin:8px 0 6px;display:grid;gap:6px}
+.tgen .tgth{font-size:14px}
+.tgen .tgt{display:block;width:100%;text-align:left;font-family:inherit;font-weight:600;font-size:14.5px;line-height:1.45;background:#fff;border:2px solid #d6ccff;border-radius:12px;padding:9px 12px;cursor:pointer;transition:transform .12s,border-color .12s,background .12s;color:inherit}
+.tgen .tgt:hover{transform:translateY(-1px);border-color:#8b7bff}
+.tgen .tgt.on{border-color:#16a34a;background:#effcf3}
+.tgen .tgt.on::before{content:"✓ ";color:#16a34a;font-weight:900}
+.tgen .tgf{display:inline-block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;background:#ede9ff;color:#5b4bc4;border-radius:999px;padding:1px 8px;margin-right:7px;vertical-align:1px}
+@media(max-width:760px){.tgen .tgr{grid-template-columns:1fr}}
+.offtopic{margin-top:14px;background:#fde8e8;border:2px solid #e05252;color:#8a1c1c;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.45}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="/#sonstiges">← Meine Lerngalaxie</a>
+    <div style="display:flex;gap:8px">
+      <button class="pill" id="sound"></button>
+      <button class="pill" id="who"></button>
+    </div>
+  </div>
+  <main id="app"></main>
+</div>
+<script src="/lib/tools-config.js"></script>
+<script src="/lib/qr.js"></script>
+<script src="/lib/lw-kit.js?v=20261210"></script>
+<script>
+/* Notenvorschlag: immer Notenpunkte + Note (1–6 mit +/-), egal in welcher Form die KI ihn liefert */
+function gradeNP(g){if(!g)return null;const v=String(g.value??"").trim();
+  if(g.scale!=="Note"||/NP|punkt/i.test(v)){const m=v.match(/\d{1,2}/);if(m)return Math.max(0,Math.min(15,+m[0]));}
+  const n=v.replace(",",".").match(/([1-6])\s*([+\-–−])?/);if(!n)return null;const b=+n[1];
+  return b===6?0:Math.max(0,Math.min(15,17-3*b+(n[2]?(n[2]==="+"?1:-1):0)));}
+function npNote(p){return p===0?"6":(6-Math.ceil(p/3))+["+","-",""][p%3];}
+function gradeShort(g){const p=gradeNP(g);return p==null?String(g&&g.value||""):p+" NP · "+npNote(p);}
+function gradeLong(g){const p=gradeNP(g);return p==null?String(g&&g.value||""):p+" Notenpunkte · Note "+npNote(p);}
+{
+const $=(s,r=document)=>r.querySelector(s), app=$("#app"), esc=LW.esc, S=LW.sfx;
+const MINE="sw-mine", DRAFT="sw-draft", CLASSES="sw-classes";
+const getClasses=()=>LW.load(CLASSES,[]);
+const saveClasses=c=>LW.save(CLASSES,c);
+let activeClass="";
+const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600);};
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+$("#sound").onclick=()=>{LW.setSound(!LW.soundOn);paintSound();if(LW.soundOn)S.pop();};
+const paintSound=()=>$("#sound").textContent=LW.soundOn?"🔊 Sound":"🔇 Sound";paintSound();
+const isTeacher=()=>location.hash.startsWith("#lehrer");
+const paintWho=()=>{$("#who").textContent=isTeacher()?"🎒 Lernenden-Ansicht":"👩‍🏫 Lehrkraft";};
+$("#who").onclick=()=>{location.hash=isTeacher()?"":"lehrer";};
+addEventListener("hashchange",route);
+
+/* ================= Vorlagen ================= */
+const TYPES={
+  analysis:{label:"Analysis (Textanalyse)",crit:[
+    "Introduction: starts directly with a thesis – WHAT the author thinks and HOW this becomes visible (no title/author/year – that belongs to the reading comprehension)",
+    "Body paragraphs follow PEEL: Point – Evidence (quotation with line reference) – Explanation of the effect – Link back to the thesis",
+    "Analyses language AND structure and explains their effect on the reader instead of only naming devices",
+    "Objective, analytical style: no 'I', 'we/our' or 'you' – instead e.g. 'the reader', 'people'",
+    "Conclusion sums up how the author's intention is achieved (no new arguments)",
+    "Language: accuracy, analytical vocabulary, linking words"]},
+  comment:{label:"Comment / Discussion",crit:[
+    "Introduction leads to the topic and states the issue or a clear position",
+    "Well-structured arguments, each supported by examples or evidence",
+    "Counter-arguments are considered and refuted",
+    "Conclusion with a clear, well-founded opinion",
+    "Linking words and a convincing, varied style",
+    "Language: accuracy and range of vocabulary"]},
+  summary:{label:"Summary / Outline",crit:[
+    "Topic sentence with text type, title, author and main idea",
+    "Only the main points – no details, examples or quotations",
+    "Own words instead of copying sentences from the text",
+    "Simple present, neutral and objective, no own opinion",
+    "Logical order and linking words",
+    "Language: accuracy"]},
+  characterisation:{label:"Characterisation",crit:[
+    "Introduction: who is the character and what is their role",
+    "Outward appearance and situation (if relevant)",
+    "Character traits, each supported by evidence (quotations)",
+    "Direct and indirect characterisation explained",
+    "Conclusion: overall impression or development of the character",
+    "Language: accuracy and descriptive adjectives"]},
+  letter:{label:"Formal letter / E-mail",crit:[
+    "Correct form: greeting, subject line (e-mail), closing formula",
+    "All points of the task are covered",
+    "Appropriate formal register (no short forms, polite phrases)",
+    "Clear paragraphs with one idea each",
+    "Language: accuracy"]},
+  mediation:{label:"Mediation (Sprachmittlung)",crit:[
+    "Addressee and purpose of the task are taken into account",
+    "Only the relevant information from the German text is passed on",
+    "Culture-specific terms are explained where needed",
+    "Correct text type with typical features",
+    "Language: accuracy and paraphrasing skills"]},
+  creative:{label:"Creative writing / Blog / Story",crit:[
+    "Fits the task, the text type and the addressee",
+    "Interesting beginning and convincing ending",
+    "Vivid language: descriptive vocabulary, direct speech or rhetorical devices",
+    "Clear structure with paragraphs",
+    "Language: accuracy"]},
+  analysis_de:{label:"Textanalyse / Sachtextanalyse (DE)",crit:[
+    "Einleitung nennt Textsorte, Titel, Autor/Quelle und zentrale These bzw. Thema",
+    "Inhaltliche Aussagen sind sachlich richtig und präzise am Bezugsmaterial belegt",
+    "Aufbau, Argumentation und sprachliche Mittel werden mit ihrer Wirkung untersucht",
+    "Sachlicher, distanzierter Stil und korrekte Zitierweise (Zeilenangaben)",
+    "Schluss fasst die zentralen Ergebnisse schlüssig zusammen",
+    "Sprache: Rechtschreibung, Grammatik, Ausdruck und Verknüpfungen"]},
+  eroerterung:{label:"Erörterung / Stellungnahme (DE)",crit:[
+    "Einleitung führt zum Thema hin und benennt die zentrale Fragestellung",
+    "Nachvollziehbare Argumente (Behauptung – Begründung – Beispiel/Beleg aus dem Material)",
+    "Gegenargumente werden fair aufgegriffen und abgewogen",
+    "Begründetes, klares eigenes Fazit am Schluss",
+    "Sprache: sachlicher Stil, Übergänge und Rechtschreibung"]},
+  mathe:{label:"Rechenweg & Begründung (Mathe / Technik)",crit:[
+    "Aufgabenstellung und gegebene Größen sind vollständig und korrekt erfasst",
+    "Lösungsansatz und verwendete Formeln/Regeln sind fachlich richtig",
+    "Rechenschritte sind nachvollziehbar, logisch gegliedert und korrekt berechnet",
+    "Ergebnis ist vollständig (inkl. Einheit / Antwortsatz) und am Material überprüft",
+    "Fachsprache und Begründungen sind klar und präzise"]},
+  fallanalyse:{label:"Fall- / Quellenanalyse (Religion / Ethik / Politik)",crit:[
+    "Sachverhalt / Quelle / Fall wird zutreffend und vollständig erfasst",
+    "Zentrale Fachbegriffe, Perspektiven oder ethische/politische Kriterien werden korrekt angewendet",
+    "Aussagen sind konkret am bereitgestellten Material belegt",
+    "Differenzierte eigene Bewertung / Urteilsbildung mit nachvollziehbaren Gründen",
+    "Struktur, Ausdruck und Rechtschreibung"]},
+  free:{label:"Freier Text / Sonstige Aufgabe",crit:["Aufgabenerfüllung & inhaltliche Richtigkeit","Bezug zum Material (falls vorhanden)","Struktur und Verständlichkeit","Fachsprache, Grammatik und Rechtschreibung"]}
+};
+const SUBJECTS=[
+  ["Englisch","en","analysis"],
+  ["Deutsch","de","analysis_de"],
+  ["Mathematik","de","mathe"],
+  ["Religion / Ethik","de","fallanalyse"],
+  ["Politik / Gesellschaft / WiSo","de","eroerterung"],
+  ["Geschichte","de","fallanalyse"],
+  ["Naturwissenschaften (Bio / Chemie / Physik)","de","fallanalyse"],
+  ["Technik / Berufsfach","de","mathe"],
+  ["Sonstiges Fach","de","free"]
+];
+const LEVELS=["Klasse 9/10 (A2/B1)","Klasse 11 (B1/B2)","Oberstufe GK (B2)","Oberstufe LK (B2/C1)","Berufsschule (A2/B1)","Berufsschule (B1/B2)","Allgemein / Sek II"];
+
+const STEPS=[["Aufgabe anlegen","Titel, Aufgabenstellung und Textsorte eingeben – passende Bewertungskriterien sind schon vorausgewählt."],["QR-Code zeigen","Die Lernenden scannen ihn und geben ihren Vornamen ein."],["Schreiben oder fotografieren","Text direkt am iPad tippen oder den handschriftlichen Text fotografieren – die KI liest die Schrift."],["Rückmeldung & Überarbeitung","Jeder bekommt Ampel-Feedback, Fehlerliste und nächste Schritte – und kann (je nach Einstellung) überarbeiten und neu abgeben. Du siehst alles mit Notenvorschlag."]];
+function chooser(){
+  app.innerHTML=`<h1>Schreibwerkstatt <span class="hand">mit KI-Feedback</span></h1>
+  <p class="lede">Lernende schreiben einen Text (getippt oder handschriftlich fotografiert) und bekommen in ca. 30 Sekunden eine persönliche Rückmeldung nach deinen Kriterien. Du siehst alle Abgaben gesammelt – inklusive Notenvorschlag nur für dich.</p>
+  ${LW.steps(STEPS)}
+  ${LW.chooser({t:"Ich bin Lehrkraft",ts:"Schreibaufgabe anlegen, Abgaben ansehen oder Papier-Texte selbst fotografieren.",s:"Ich bin in der Klasse",ss:"I have a code from my teacher."})}`;
+  $("#lwT").onclick=()=>{location.hash="lehrer";};$("#lwS").onclick=()=>{location.hash="schueler";};
+}
+/* ================= Lehrkraft ================= */
+const mine=()=>LW.load(MINE,[]);
+function teacherHome(){
+  const list=mine();
+  app.innerHTML=`<h1>Schreibwerkstatt <span class="hand">mit KI-Feedback</span></h1>
+  <p class="lede"><b>Lehrkraft-Ansicht.</b> Unter „Neue Aufgabe“ legst du eine Schreibaufgabe an, unter „Meine Aufgaben“ findest du frühere Aufgaben mit allen Abgaben. Handschriftliche Texte, die auf Papier abgegeben wurden, kannst du in einer Aufgabe über „Selbst korrigieren lassen“ abfotografieren.</p>
+  ${LW.toolsReady()?"":LW.setupHint}
+  <div class="tabs" role="tablist"><button aria-selected="true" id="tNew">✍️ Neue Aufgabe</button><button aria-selected="false" id="tMine">📂 Meine Aufgaben (${list.length})</button></div>
+  <div id="tbody"></div>`;
+  $("#tNew").onclick=()=>{setTab("tNew");newForm();};
+  $("#tMine").onclick=()=>{setTab("tMine");mineList();};
+  if(list.length){setTab("tMine");mineList();}else newForm();
+}
+function setTab(id){document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.id===id));}
+function mineList(){
+  const list=mine(), clsList=getClasses();
+  if(activeClass&&activeClass!=="__none"&&!clsList.includes(activeClass))activeClass="";
+  const sortBy=LW.load("sw_sort","new");
+  const filtered0=activeClass==="__none"?list.filter(m=>!m.cls||!clsList.includes(m.cls)):activeClass?list.filter(m=>m.cls===activeClass):list;
+  const ttl=m=>String(m.title||""),ts=m=>+new Date(m.at)||0;
+  const filtered=[...filtered0].sort(sortBy==="az"?(a,b)=>ttl(a).localeCompare(ttl(b),"de",{sensitivity:"base",numeric:true}):sortBy==="za"?(a,b)=>ttl(b).localeCompare(ttl(a),"de",{sensitivity:"base",numeric:true}):sortBy==="old"?(a,b)=>ts(a)-ts(b):(a,b)=>ts(b)-ts(a));
+  const cnt=c=>list.filter(m=>m.cls===c).length;
+  const noClsCnt=list.filter(m=>!m.cls||!clsList.includes(m.cls)).length;
+  const randCls=LW.classes().map(g=>g.name).filter(n=>n&&!clsList.includes(n));
+  $("#tbody").innerHTML=`<div class="sheet plain">
+    <div class="clsbar">
+      <button type="button" class="clsp" data-cf="" aria-pressed="${activeClass===""}">📚 Alle <small>(${list.length})</small></button>
+      ${clsList.map(c=>`<button type="button" class="clsp" data-cf="${esc(c)}" aria-pressed="${activeClass===c}">📁 ${esc(c)} <small>(${cnt(c)})</small></button>`).join("")}
+      ${noClsCnt?`<button type="button" class="clsp" data-cf="__none" aria-pressed="${activeClass==="__none"}">📂 Ohne Klasse <small>(${noClsCnt})</small></button>`:""}
+      <button type="button" class="clsp add" id="addCls">＋ Neue Klasse</button>
+      ${randCls.length?`<button type="button" class="clsp add" id="impCls" title="Klassen aus dem Freiwilligen-Automaten übernehmen">📥 Aus Automat (${randCls.length})</button>`:""}
+    </div>
+    ${activeClass&&activeClass!=="__none"?`<div class="cls-actions"><button type="button" class="pill" id="renCls">✏️ Klasse umbenennen</button><button type="button" class="pill" id="delCls">🗑 Klasse löschen</button></div>`:""}
+    ${filtered.length>1?`<div class="sortbar" style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:6px 0 4px;flex-wrap:wrap"><label for="sortSel" style="margin:0;font-weight:700">↕️ Sortieren:</label><select id="sortSel" style="width:auto;max-width:100%;flex:0 0 auto;padding-right:34px">
+      <option value="new" ${sortBy==="new"?"selected":""}>📅 Datum – neueste zuerst</option>
+      <option value="old" ${sortBy==="old"?"selected":""}>📅 Datum – älteste zuerst</option>
+      <option value="az" ${sortBy==="az"?"selected":""}>🔤 Alphabetisch A–Z</option>
+      <option value="za" ${sortBy==="za"?"selected":""}>🔤 Alphabetisch Z–A</option>
+    </select></div>`:""}
+    ${filtered.length?`<div class="mine">${filtered.map(m=>`<div class="mine-row">
+      <button type="button" class="btn ghost mine-open" data-code="${esc(m.code)}">📝 ${esc(m.title)}${m.cls&&clsList.includes(m.cls)?`<span class="cls-tag">📁 ${esc(m.cls)}</span>`:""} <small>· ${new Date(m.at).toLocaleDateString("de-DE")}</small></button>
+      <select data-mcls="${esc(m.code)}" aria-label="Klasse zuordnen" title="Klasse zuordnen">
+        <option value="" ${!m.cls||!clsList.includes(m.cls)?"selected":""}>📂 Ohne Klasse</option>
+        ${clsList.map(c=>`<option value="${esc(c)}" ${m.cls===c?"selected":""}>📁 ${esc(c)}</option>`).join("")}
+      </select>
+      <button type="button" class="mine-del" data-mdel="${esc(m.code)}" title="Aufgabe löschen" aria-label="Aufgabe „${esc(m.title)}“ löschen">🗑</button>
+    </div>`).join("")}</div>`:`<p class="muted">${activeClass&&activeClass!=="__none"?"Noch keine Aufgaben in Klasse „"+esc(activeClass)+"“ – unter „Neue Aufgabe“ anlegen oder oben zuordnen.":"Noch keine Aufgaben angelegt."}</p>`}
+  </div>`;
+  if($("#sortSel")){const sel=$("#sortSel"),cs=getComputedStyle(sel),cx=document.createElement("canvas").getContext("2d");cx.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
+    const w=Math.max(...[...sel.options].map(o=>cx.measureText(o.text).width));sel.style.width=Math.ceil(w+parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth)+8)+"px";}
+  if($("#sortSel"))$("#sortSel").onchange=e=>{LW.save("sw_sort",e.target.value);mineList();};
+  $("#tbody").querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{activeClass=b.dataset.cf;mineList();});
+  $("#tbody").querySelectorAll("[data-mdel]").forEach(b=>b.onclick=async()=>{
+    const it=mine().find(x=>x.code===b.dataset.mdel);if(!it)return;
+    if(!confirm("Aufgabe „"+it.title+"“ (Code "+it.code+") und alle Abgaben dazu endgültig löschen?"))return;
+    b.disabled=true;b.textContent="⏳";
+    try{await LW.tools("remove",{code:it.code,secret:it.secret,all:true});}catch(e){}
+    LW.save(MINE,mine().filter(x=>x.code!==it.code));toast("🗑 Aufgabe gelöscht");if($("#tMine"))$("#tMine").textContent="📂 Meine Aufgaben ("+mine().length+")";mineList();
+  });
+  $("#addCls").onclick=()=>{const n=(prompt("Name der Klasse (z. B. 10b, GG24, GK Englisch):")||"").trim();if(!n)return;const cs=getClasses();if(!cs.includes(n)){cs.push(n);saveClasses(cs);toast("📁 Klasse „"+n+"“ angelegt");}activeClass=n;mineList();};
+  if($("#impCls"))$("#impCls").onclick=()=>{const cs=getClasses();let added=0;randCls.forEach(n=>{if(!cs.includes(n)){cs.push(n);added++;}});saveClasses(cs);toast("📥 "+added+" Klasse(n) übernommen");mineList();};
+  if($("#renCls"))$("#renCls").onclick=()=>{const old=activeClass,nn=(prompt("Neuer Name für Klasse „"+old+"“:",old)||"").trim();if(!nn||nn===old)return;const cs=getClasses();if(cs.includes(nn))return toast("Diesen Klassennamen gibt es schon.");saveClasses(cs.map(x=>x===old?nn:x));const all=mine();all.forEach(m=>{if(m.cls===old)m.cls=nn;});LW.save(MINE,all);activeClass=nn;toast("✏️ Umbenannt in „"+nn+"“");mineList();};
+  if($("#delCls"))$("#delCls").onclick=()=>{const old=activeClass;if(!confirm("Klasse „"+old+"“ löschen? Die Aufgaben bleiben unter „Ohne Klasse“ erhalten."))return;saveClasses(getClasses().filter(x=>x!==old));const all=mine();all.forEach(m=>{if(m.cls===old)delete m.cls;});LW.save(MINE,all);activeClass="";toast("🗑 Klasse gelöscht");mineList();};
+  $("#tbody").querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>{location.hash="lehrer/"+b.dataset.code;});
+  $("#tbody").querySelectorAll("[data-mcls]").forEach(sel=>sel.onchange=()=>{const all=mine(),it=all.find(x=>x.code===sel.dataset.mcls);if(!it)return;if(sel.value)it.cls=sel.value;else delete it.cls;LW.save(MINE,all);toast(sel.value?"📁 Klasse „"+sel.value+"“ zugeordnet":"📂 Aus Klasse entfernt");mineList();});
+}
+function newForm(ed){
+  const opt=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
+  const clsList=getClasses(), preCls=(activeClass&&activeClass!=="__none"&&clsList.includes(activeClass))?activeClass:"";
+  $("#tbody").innerHTML=`<div class="sheet plain">
+  <h2>${ed?"✏️ Aufgabe bearbeiten":"Neue Schreibaufgabe"}</h2>${ed?`<p class="muted" style="margin:-4px 0 10px;font-size:14.5px">Code und QR-Code bleiben gleich. Bisherige Abgaben behalten ihr Feedback – neue Abgaben und Überarbeitungen werden mit der geänderten Fassung bewertet.</p>`:""}
+  <div class="row"><div><label>Titel (sehen die Lernenden)</label><input id="fTitle" placeholder="z. B. Analysis: The climate doom loop"></div>
+  <div><label>Fach</label><select id="fSubj">${SUBJECTS.map(([s])=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")}</select></div>
+  <div><label>Klasse <small>(zur Sortierung)</small></label><div style="display:flex;gap:6px"><select id="fClass"><option value="">📂 Ohne Klasse</option>${clsList.map(c=>`<option value="${esc(c)}" ${c===preCls?"selected":""}>📁 ${esc(c)}</option>`).join("")}</select><button type="button" class="btn ghost" id="fAddCls" style="min-height:42px;padding:0 12px" title="Neue Klasse anlegen">＋</button></div></div>
+  <div><label>Aufgabenart / Textsorte</label><select id="fType">${opt}</select></div></div>
+  <label>Aufgabenstellung</label><textarea id="fTask" placeholder="z. B. Analyse how the author tries to convince the reader that … / Erörtere … / Löse die Aufgabe und begründe deinen Rechenweg …"></textarea>
+  <details class="matbox" open>
+    <summary>📄 Material / Bezugstext / Erwartungshorizont für die KI <small class="muted" style="font-weight:600">(optional – für genaue inhaltliche Prüfung)</small></summary>
+    <p class="muted" style="margin:6px 0 8px;font-size:14.5px">Hier kannst du den zu analysierenden Text, eine Quelle (auch als Word- oder PDF-Datei per Drag &amp; Drop), eine Mathe-Aufgabe inkl. Musterlösung oder Stichpunkte zum Erwartungshorizont einfügen. Die KI prüft die Abgaben der Lernenden dann gezielt inhaltlich dagegen.</p>
+    <div class="tgen">
+      <div class="tgh">✨ <b>Keinen Text zur Hand?</b> Die KI schreibt einen passenden Bezugstext und schlägt dir dazu passende Aufgabenstellungen vor – die Lernenden bekommen den Text mit der Aufgabe zu lesen.</div>
+      <div class="tgr">
+        <label>Thema<input id="tgTopic" placeholder="z. B. Artificial Intelligence at work"></label>
+        <label>Textsorte<select id="tgType">
+          <option value="newspaper article">📰 Zeitungsartikel</option><option value="opinion piece / comment">💬 Kommentar / Meinungsbeitrag</option>
+          <option value="speech">🎤 Rede</option><option value="blog post">🌐 Blogbeitrag</option><option value="factual text / report">📘 Sachtext / Bericht</option>
+          <option value="short story">📖 Kurzgeschichte</option><option value="interview">🗣 Interview</option><option value="advertisement / campaign text">📣 Werbe- / Kampagnentext</option></select></label>
+        <label>Länge<select id="tgWords"><option value="300">kurz (~300 Wörter)</option><option value="500" selected>mittel (~500 Wörter)</option><option value="750">lang (~750 Wörter)</option><option value="1000">sehr lang (~1000 Wörter)</option></select></label>
+        <button type="button" class="btn" id="tgGo">✨ Text erstellen</button>
+      </div>
+      <div id="tgTasks" hidden></div>
+      <small class="muted" id="tgInfo">Sprache, Niveau und Aufgabe werden aus deinen Angaben übernommen. Den Text kannst du danach frei ändern oder neu erstellen lassen.</small>
+    </div>
+    <div class="dropz" id="fMatDrop" tabindex="0" role="button" aria-label="Material-Dateien hochladen"><span class="dzi">📥</span><span><b id="fMatDropTx">Dateien hierher ziehen oder antippen zum Auswählen</b><small>Word (.docx), PDF, .txt oder .md – auch mehrere auf einmal. Der Text landet unten im Feld und kann dort noch bearbeitet werden.</small></span></div>
+    <input type="file" accept=".txt,.md,.csv,.docx,.pdf,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden id="fMatFile">
+    <textarea id="fMat" style="min-height:130px" maxlength="25000" placeholder="Bezugstext, Artikel, Quelle, Fallbeispiel oder Musterlösung hier einfügen …"></textarea>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px">
+      <label style="display:inline-flex;gap:8px;align-items:center;margin:0;font-weight:700;font-size:14.5px;cursor:pointer"><input type="checkbox" id="fMatShow" style="width:auto"> 👁 Material auch den Lernenden anzeigen <small class="muted">(aus lassen, wenn es z. B. eine Musterlösung ist)</small></label>
+      <small id="fMatCnt" class="muted" style="margin-left:auto">0 / 25.000 Zeichen</small>
+    </div>
+  </details>
+  <div class="row">
+   <div><label>Niveau</label><select id="fLevel">${LEVELS.map(l=>`<option>${l}</option>`).join("")}</select></div>
+   <div><label>Zielumfang</label><input id="fWords" placeholder="z. B. 250–300 Wörter / optional"></div>
+   <div><label>Sprache der Rückmeldung</label><select id="fLang"><option value="en">Englisch</option><option value="de">Deutsch</option></select></div>
+   <div><label>Abgaben pro Person</label><select id="fTries"><option value="1">1 (nur Endabgabe)</option><option value="2" selected>2 (Entwurf + Überarbeitung)</option><option value="3">3</option></select></div>
+  </div>
+  <label>Rückmeldungen insgesamt <small>(alle Lernenden zusammen – leer = unbegrenzt)</small></label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><input id="fMaxFb" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="unbegrenzt" style="max-width:170px"><small class="muted" style="flex:1;min-width:220px">Kostenbremse: So viele KI-Rückmeldungen darf diese Aufgabe insgesamt verbrauchen. Danach bekommen Lernende einen Hinweis. Deine eigenen Korrekturen (📷) zählen nicht mit.</small></div>
+  <label>Kriterien <small>(an-/abwählen oder unten eigene ergänzen)</small></label><div class="crits" id="fCrit"></div>
+  <div class="crits" id="fCritMatBox" hidden style="margin-top:6px"><label style="background:#fff8e6;border-color:#f3c969"><input type="checkbox" id="fCritMat" checked><span id="fCritMatTx"></span></label></div>
+  <label>Eigene Kriterien <small>(eins pro Zeile)</small></label><textarea id="fOwn" style="min-height:70px" placeholder="z. B. Uses at least three phrases from our word bank / Bezieht sich auf Zeile 12–18"></textarea>
+  <label>Zusätzliche Hinweise an die KI <small>(sehen die Lernenden nicht)</small></label><textarea id="fNotes" style="min-height:70px" placeholder="z. B. Wir haben gerade Konditionalsätze geübt – darauf besonders achten."></textarea>
+  <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="fGrade" style="width:auto" checked> Notenvorschlag auch den Lernenden zeigen <small>(sonst nur in deiner Ansicht)</small></label>
+  <div class="btns">${ed?`<a class="btn ghost" href="#lehrer/${esc(ed.code)}" style="text-decoration:none">Abbrechen</a>`:""}<button class="btn go" id="fGo"><span class="lb">${ed?"💾 Änderungen speichern":"✅ Aufgabe erstellen"}</span></button></div><div id="fMsg"></div></div>`;
+  $("#fAddCls").onclick=()=>{const n=(prompt("Name der neuen Klasse (z. B. 10b, GG24):")||"").trim();if(!n)return;const cs=getClasses();if(!cs.includes(n)){cs.push(n);saveClasses(cs);}const sel=$("#fClass");if(![...sel.options].some(o=>o.value===n)){const o=document.createElement("option");o.value=n;o.textContent="📁 "+n;sel.append(o);}sel.value=n;toast("📁 Klasse „"+n+"“ angelegt");};
+  const paintCrit=()=>{const tk=$("#fType").value;$("#fCrit").innerHTML=TYPES[tk].crit.map(c=>`<label><input type="checkbox" ${tk==="analysis"&&/^Conclusion/.test(c)?"":"checked"} value="${esc(c)}"><span>${esc(c)}</span></label>`).join("");};
+  $("#fSubj").onchange=()=>{const s=SUBJECTS.find(x=>x[0]===$("#fSubj").value);if(!s)return;$("#fLang").value=s[1];$("#fType").value=s[2];paintCrit();updMatCnt();};
+  const updMatCnt=()=>{$("#fMatCnt").textContent=$("#fMat").value.length.toLocaleString("de-DE")+" / 25.000 Zeichen";$("#fCritMatBox").hidden=!$("#fMat").value.trim();$("#fCritMatTx").innerHTML=matCrit(true);};
+  const matCrit=html=>{const en=$("#fLang").value!=="de";const a=en?"Content (material)":"Inhalt laut Material",b=en?"All key points of the material are covered completely and correctly":"Alle wesentlichen Inhalte/Aspekte des Materials sind vollständig und richtig erfasst";return html?"📄 <b>"+a+":</b> "+b:a+": "+b+(en?" (name missing or wrong points specifically)":" (fehlende oder falsche Punkte konkret benennen)");};
+  $("#fLang").addEventListener("change",()=>updMatCnt());
+  $("#fMat").oninput=updMatCnt;
+  if(!$("#tgTopic").value)$("#tgTopic").value="";
+  $("#fTitle").addEventListener("input",()=>{const t=$("#tgTopic");if(!t.dataset.touched)t.value=$("#fTitle").value.replace(/^(analysis|analyse|summary|comment|erörterung|textanalyse)\s*[:\-–]\s*/i,"");});
+  $("#tgTopic").addEventListener("input",()=>$("#tgTopic").dataset.touched="1");
+  $("#tgGo").onclick=async()=>{
+    const topic=$("#tgTopic").value.trim()||$("#fTitle").value.trim();
+    if(!topic){toast("Bitte zuerst ein Thema eintragen.");$("#tgTopic").focus();return;}
+    if($("#fMat").value.trim()&&!confirm("Im Materialfeld steht schon Text. Durch den neuen KI-Text ersetzen?"))return;
+    const b=$("#tgGo"),old=b.textContent;b.disabled=true;b.textContent="⏳ Text wird geschrieben …";$("#tgInfo").textContent="Das dauert etwa 20–40 Sekunden …";
+    try{
+      const j=await LW.tools("textgen",{topic,textType:$("#tgType").value,words:+$("#tgWords").value,lang:$("#fLang").value,level:$("#fLevel").value,
+        cls:$("#fClass")?$("#fClass").value:"",taskType:($("#fType").selectedOptions[0]||{}).textContent||"",task:$("#fTask").value.trim(),notes:""},90000);
+      if(!j||!j.ok||!j.text)throw new Error(j&&j.error||"leer");
+      $("#fMat").value=(j.title?j.title+"\n":"")+(j.source?j.source+"\n":"")+"\n"+j.text;
+      $("#fMatShow").checked=true;updMatCnt();
+      $("#tgInfo").innerHTML="✅ Text erstellt und für die Lernenden freigegeben (👁 unten)."+(j.note?" <b>Hinweis:</b> "+esc(j.note):"");
+      const tk=(j.tasks||[]).map(x=>typeof x==="string"?{task:x}:x).filter(x=>x&&x.task);
+      const box=$("#tgTasks");box.hidden=!tk.length;
+      if(tk.length){
+        box.innerHTML='<div class="tgth">📝 <b>Passende Aufgabenstellungen</b> – zum Übernehmen anklicken:</div>'+tk.map((x,i)=>`<button type="button" class="tgt" data-i="${i}">${x.focus_de?`<span class="tgf">${esc(x.focus_de)}</span>`:""}${esc(x.task)}</button>`).join("");
+        const pick=(i,ask)=>{const t=tk[i].task,cur=$("#fTask").value.trim();if(ask&&cur&&cur!==t&&!confirm("Deine bisherige Aufgabenstellung durch diese ersetzen?"))return;
+          $("#fTask").value=t;box.querySelectorAll(".tgt").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));toast("📝 Aufgabenstellung übernommen");};
+        box.querySelectorAll(".tgt").forEach(b=>b.onclick=()=>pick(+b.dataset.i,true));
+        if(!$("#fTask").value.trim())pick(0,false);
+      }
+      toast("✨ Text erstellt – bitte kurz gegenlesen");$("#fMat").scrollIntoView({behavior:"smooth",block:"center"});
+    }catch(e){
+      $("#tgInfo").innerHTML=/unknown action/i.test(String(e&&e.message||e))?"⚠️ Dein Werkzeuge-Script ist noch nicht aktuell. Bitte den neuen Code ins Google-Script einsetzen und unter „Bereitstellungen verwalten“ eine neue Version bereitstellen.":"⚠️ Das hat nicht geklappt ("+esc(String(e&&e.message||e))+"). Ist im Werkzeuge-Script ein KI-Schlüssel (ANTHROPIC_API_KEY) eingetragen?";
+    }finally{b.disabled=false;b.textContent=old;}
+  };
+  /* Material-Dateien: Drag & Drop oder Auswahl (.docx, .pdf, .txt, .md) */
+  const loadLib=(src,test)=>test()?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=()=>test()?ok():no(new Error("lib"));sc.onerror=()=>no(new Error("lib"));document.head.append(sc);});
+  const PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/";
+  const readMatFile=async f=>{
+    const n=(f.name||"").toLowerCase();
+    if(/\.docx$/.test(n)){
+      await loadLib("https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js",()=>!!window.mammoth);
+      const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});
+      return r.value.replace(/\n{3,}/g,"\n\n").trim();
+    }
+    if(/\.pdf$/.test(n)||f.type==="application/pdf"){
+      await loadLib(PDFJS+"pdf.min.js",()=>!!window.pdfjsLib);
+      pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";
+      const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const pages=[];
+      for(let p=1;p<=pdf.numPages;p++){const tc=await (await pdf.getPage(p)).getTextContent();let t="";
+        tc.items.forEach(it=>{t+=it.str;if(it.hasEOL)t+="\n";else if(it.str&&!/\s$/.test(it.str))t+=" ";});
+        pages.push(t.replace(/[ \t]+\n/g,"\n").replace(/ {2,}/g," ").trim());}
+      const txt=pages.filter(Boolean).join("\n\n").replace(/\n{3,}/g,"\n\n").trim();
+      if(!txt)throw new Error("scan");return txt;
+    }
+    if(/\.doc$/.test(n))throw new Error("doc");
+    if(/\.(txt|md|csv)$/.test(n)||/^text\//.test(f.type))return (await f.text()).trim();
+    throw new Error("typ");
+  };
+  const addMatFiles=async list=>{
+    const files=[...(list||[])];if(!files.length)return;
+    const dz=$("#fMatDrop"),tx=$("#fMatDropTx"),oldTx=tx.textContent;dz.classList.add("busy");
+    const parts=[],bad=[];
+    for(const f of files){tx.textContent="⏳ Lese „"+f.name+"“ …";
+      try{const t=await readMatFile(f);if(t)parts.push(files.length>1?"=== "+f.name+" ===\n"+t:t);else bad.push(f.name+" (leer)");}
+      catch(err){const m=err&&err.message;bad.push(f.name+(m==="scan"?" (PDF ohne lesbaren Text – wohl eingescannt)":m==="doc"?" (altes .doc-Format – bitte in Word als .docx speichern)":m==="typ"?" (Dateityp nicht unterstützt)":m==="lib"?" (Lese-Werkzeug konnte nicht geladen werden – Internet?)":" (konnte nicht gelesen werden)"));}}
+    dz.classList.remove("busy");tx.textContent=oldTx;
+    if(parts.length){const ta=$("#fMat"),cur=ta.value.trim();let all=(cur?cur+"\n\n":"")+parts.join("\n\n");
+      const cut=all.length>25000;ta.value=all.slice(0,25000);updMatCnt();
+      toast("📄 "+(parts.length===1?"Datei":parts.length+" Dateien")+" übernommen"+(cur?" (an vorhandenen Text angehängt)":"")+(cut?" – auf 25.000 Zeichen gekürzt":""));}
+    if(bad.length)setTimeout(()=>alert("Nicht übernommen:\n• "+bad.join("\n• ")),parts.length?400:0);
+  };
+  $("#fMatFile").onchange=async e=>{await addMatFiles(e.target.files);e.target.value="";};
+  $("#fMatDrop").onclick=()=>$("#fMatFile").click();
+  $("#fMatDrop").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#fMatFile").click();}};
+  {const box=$("#fMatDrop").closest(".matbox");let depth=0;
+    const hasFiles=e=>[...(e.dataTransfer&&e.dataTransfer.types||[])].includes("Files");
+    box.addEventListener("dragenter",e=>{if(!hasFiles(e))return;e.preventDefault();depth++;box.open=true;box.classList.add("dragon");});
+    box.addEventListener("dragover",e=>{if(!hasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect="copy";});
+    box.addEventListener("dragleave",()=>{if(--depth<=0){depth=0;box.classList.remove("dragon");}});
+    box.addEventListener("drop",e=>{if(!hasFiles(e))return;e.preventDefault();e.stopPropagation();depth=0;box.classList.remove("dragon");addMatFiles(e.dataTransfer.files);});
+    /* daneben fallen gelassene Dateien nicht im Browser öffnen */
+    if(!window.__swDropGuard){window.__swDropGuard=1;["dragover","drop"].forEach(ev=>window.addEventListener(ev,e=>{if([...(e.dataTransfer&&e.dataTransfer.types||[])].includes("Files")&&!e.defaultPrevented)e.preventDefault();}));}}
+  $("#fType").onchange=paintCrit;paintCrit();updMatCnt();
+  if(ed){const c=ed.config||{},v=(id,x)=>{const el=$(id);if(el&&x!=null&&x!=="")el.value=x;};
+    /* versteckte Hinweise wieder in Fach-Hinweis / eigene Hinweise / Material zerlegen */
+    let notes=String(c.teacherNotes||""),mat="";
+    const mm=notes.match(/(?:^|\n\n)BEREITGESTELLTES MATERIAL[^\n]*\n---\n([\s\S]*)\n---\s*$/);if(mm){mat=mm[1];notes=notes.slice(0,mm.index);}
+    notes=notes.replace(/^WICHTIG – FACH:[^\n]*(\n\n|$)/,"").trim();
+    if(!mat&&c.studentMaterial)mat=c.studentMaterial;
+    v("#fTitle",c.title);if(c.subject&&[...$("#fSubj").options].some(o=>o.value===c.subject))$("#fSubj").value=c.subject;
+    const tk=Object.keys(TYPES).find(k=>TYPES[k].label===c.type);if(tk)$("#fType").value=tk;paintCrit();
+    v("#fTask",c.task);v("#fMat",mat);$("#fMatShow").checked=!!c.studentMaterial;
+    if(c.level&&[...$("#fLevel").options].some(o=>o.value===c.level))$("#fLevel").value=c.level;v("#fWords",c.words);
+    if(c.fbLang)$("#fLang").value=c.fbLang;if(c.tries)$("#fTries").value=String(c.tries);$("#fGrade").checked=!!c.showGrade;{const mq=c.quota&&c.quota.feedback;if(mq)$("#fMaxFb").value=String(mq);}
+    const crit=c.criteria||[],isMat=x=>/^(Content \(material\)|Inhalt laut Material):/.test(x);
+    const typeCrit=[...$("#fCrit").querySelectorAll("input")];typeCrit.forEach(i=>i.checked=crit.includes(i.value));
+    $("#fOwn").value=crit.filter(x=>!isMat(x)&&!typeCrit.some(i=>i.value===x)).join("\n");
+    $("#fNotes").value=notes;const cs=$("#fClass");if(cs)cs.value=ed.m.cls&&[...cs.options].some(o=>o.value===ed.m.cls)?ed.m.cls:"";
+    updMatCnt();if($("#fCritMat"))$("#fCritMat").checked=!mat||crit.some(isMat);}
+  $("#fGo").onclick=async()=>{
+    const crit=[...$("#fCrit").querySelectorAll("input:checked")].map(i=>i.value).concat($("#fOwn").value.split("\n").map(s=>s.trim()).filter(Boolean));
+    if($("#fMat")&&$("#fMat").value.trim()&&$("#fCritMat")&&$("#fCritMat").checked)crit.unshift(matCrit(false));
+    const chosenCls=$("#fClass")?$("#fClass").value:"";
+    const subj=$("#fSubj")?$("#fSubj").value:"Englisch";
+    const mat=$("#fMat")?$("#fMat").value.trim().slice(0,25000):"";
+    const showMat=$("#fMatShow")?$("#fMatShow").checked:false;
+    const rawNotes=$("#fNotes").value.trim();
+    const noteParts=[];
+    if(subj&&subj!=="Englisch")noteParts.push("WICHTIG – FACH: "+subj+" (nicht Englisch!). Prüfe fachlich-inhaltlich passend zu diesem Fach und gib Rückmeldung sowie Fehlerkorrekturen (wrong → right) komplett auf Deutsch aus.");
+    if(rawNotes)noteParts.push(rawNotes);
+    if(mat)noteParts.push("BEREITGESTELLTES MATERIAL / BEZUGSTEXT / ERWARTUNGSHORIZONT (prüfe den Text der lernenden Person gezielt inhaltlich anhand dieses Materials auf Richtigkeit, Belege und Vollständigkeit):\n---\n"+mat+"\n---");
+    const config={title:$("#fTitle").value.trim()||"Writing task",subject:subj,task:$("#fTask").value.trim(),type:TYPES[$("#fType").value].label,level:$("#fLevel").value,words:$("#fWords").value.trim(),
+      fbLang:$("#fLang").value,tries:+$("#fTries").value,criteria:crit,teacherNotes:noteParts.join("\n\n").slice(0,32000),studentMaterial:showMat&&mat?mat:(ed?"":undefined),showGrade:$("#fGrade").checked,quota:Object.assign({},ed&&ed.config&&ed.config.quota||{},{feedback:Math.max(0,Math.min(999,parseInt($("#fMaxFb").value,10)||0))})};
+    try{if(LW.aiSys)config.aiSys=await LW.aiSys();}catch(e){}
+    if(!config.task){$("#fMsg").innerHTML='<p class="err">Bitte eine Aufgabenstellung eintragen.</p>';return;}
+    const gb=$("#fGo"),lb=t=>{$(".lb",gb).innerHTML=t;};
+    if(ed){gb.disabled=true;gb.classList.add("busy");lb('<i class="spin"></i>Wird gespeichert …');
+      try{await LW.tools("update",{code:ed.code,secret:ed.m.secret,config});
+        const all=mine(),it=all.find(x=>x.code===ed.code);if(it){it.title=config.title;if(chosenCls)it.cls=chosenCls;else delete it.cls;LW.save(MINE,all);}
+        gb.classList.remove("busy");gb.classList.add("done");lb("✅ Gespeichert!");S.pop&&S.pop();await new Promise(r=>setTimeout(r,700));
+        toast("💾 Aufgabe aktualisiert");location.hash="lehrer/"+ed.code;}
+      catch(e){$("#fMsg").innerHTML='<p class="err">'+esc(e.message)+"</p>";gb.disabled=false;gb.classList.remove("busy");lb("💾 Änderungen speichern");}
+      return;}
+    gb.disabled=true;gb.classList.add("busy");lb('<i class="spin"></i>Aufgabe wird erstellt …');
+    try{const j=await LW.tools("create",{kind:"write",config});
+      const list=mine();list.unshift({code:j.code,secret:j.secret,title:config.title,at:Date.now(),cls:chosenCls||undefined});LW.save(MINE,list.slice(0,120));
+      if(chosenCls)activeClass=chosenCls;
+      gb.classList.remove("busy");gb.classList.add("done");lb("✅ Fertig – Aufgabe ist erstellt!");S.jingle();await new Promise(r=>setTimeout(r,900));
+      location.hash="lehrer/"+j.code;
+    }catch(e){$("#fMsg").innerHTML='<p class="err">'+esc(e.message==="setup"?"Das Apps Script ist noch nicht eingerichtet (siehe Hinweis oben).":e.message)+"</p>";gb.disabled=false;gb.classList.remove("busy");lb("✅ Aufgabe erstellen");}
+  };
+}
+let poll=null,pollT=null;
+async function editTask(code){const m=mine().find(x=>x.code===code);
+  if(!m){app.innerHTML=`<p class="err">Diese Aufgabe ist auf diesem Gerät nicht gespeichert.</p><a href="#lehrer">← zurück</a>`;return;}
+  app.innerHTML=`<p><a href="#lehrer/${esc(code)}">← zurück zur Aufgabe</a></p><div id="tbody"><p class="muted">Lade die Aufgabe …</p></div>`;
+  try{const j=await LW.tools("list",{code,secret:m.secret});newForm({code,m,config:j.config});window.scrollTo(0,0);}
+  catch(e){$("#tbody").innerHTML='<p class="err">'+esc(e.message)+"</p>";}}
+async function teacherSession(code){
+  const m=mine().find(x=>x.code===code);
+  if(!m){app.innerHTML=`<p class="err">Diese Aufgabe ist auf diesem Gerät nicht gespeichert.</p><a href="#lehrer">← zurück</a>`;return;}
+  const link=location.origin+location.pathname+"?code="+code;
+  app.innerHTML=`<p><a href="#lehrer">← Meine Aufgaben</a></p>
+  <div class="sheet plain"><div class="codebox"><div class="qr">${LW.qr(link)}</div>
+  <div><h2>${esc(m.title)}</h2><div class="bigcode">${code}</div><p class="muted">Code auf <b>${location.host+location.pathname}</b> eingeben oder QR-Code scannen.</p>
+  <div class="btns noprint"><button class="btn" id="edT">✏️ Aufgabe bearbeiten</button><button class="btn ghost" id="cp">🔗 Link kopieren</button><button class="btn ghost" id="selfB">📷 Selbst korrigieren lassen</button><button class="btn ghost" id="pr">🖨 Drucken</button><button class="btn ghost" id="cls"></button><button class="btn ghost" id="del">🗑 Löschen</button></div></div></div></div>
+  <div id="self"></div>
+  <div class="sheet plain wide"><div class="fb-head"><h2>Abgaben <span id="cnt"></span><span id="fbq" class="fbq" hidden></span></h2><span style="display:flex;gap:10px;align-items:center"><button class="btn ghost noprint" id="gAll" style="min-height:36px;padding:0 12px;font-size:14px">👁 Alle Noten aufdecken</button><small id="upd" class="muted"></small></span></div><div class="subs" id="subs"><p class="muted">Lade …</p></div></div>`;
+  $("#cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link).then(()=>toast("Link kopiert"));};
+  $("#pr").onclick=()=>{document.querySelectorAll("details").forEach(d=>d.open=true);print();};
+  $("#selfB").onclick=()=>selfCorrect(m);$("#edT").onclick=()=>{location.hash="lehrer/"+code+"/bearbeiten";};
+  $("#del").onclick=async()=>{if(!confirm("Aufgabe und alle Abgaben endgültig löschen?"))return;try{await LW.tools("remove",{code,secret:m.secret,all:true});}catch(e){}
+    LW.save(MINE,mine().filter(x=>x.code!==code));location.hash="lehrer";};
+  let closed=false;const paintCls=()=>$("#cls").textContent=closed?"🔓 Wieder öffnen":"🔒 Abgabe beenden";paintCls();
+  $("#cls").onclick=async()=>{closed=!closed;paintCls();try{await LW.tools("update",{code,secret:m.secret,config:{closed}});toast(closed?"Keine neuen Abgaben mehr":"Abgabe wieder offen");}catch(e){toast(e.message);}};
+  let known=0,aiUp=0,lastEs=[];gradesAll=false;gradesShown.clear();
+  const paintSubs=()=>{const open=new Set([...document.querySelectorAll("#subs details[open]")].map(d=>d.dataset.id));
+    $("#subs").innerHTML=lastEs.length?lastEs.map(e=>subCard(e,open.has(e.id))).join(""):'<p class="muted">Noch keine Abgaben. Die Liste aktualisiert sich von selbst.</p>';
+    $("#gAll").textContent=gradesAll?"🙈 Alle Noten verdecken":"👁 Alle Noten aufdecken";};
+  $("#gAll").onclick=()=>{gradesAll=!gradesAll;gradesShown.clear();paintSubs();};
+  $("#subs").addEventListener("click",ev=>{const b=ev.target.closest("[data-g]");if(!b)return;ev.preventDefault();ev.stopPropagation();
+    const id=b.dataset.g;if(gradesAll){gradesAll=false;lastEs.forEach(e=>{if(e.id!==id)gradesShown.add(e.id);});}else if(gradesShown.has(id))gradesShown.delete(id);else gradesShown.add(id);paintSubs();});
+  let busy=false,fails=0,loaded=false;const me=poll=Symbol();
+  const load=async()=>{
+    if(busy)return;busy=true;
+    try{const j=await LW.tools("list",{code,secret:m.secret},60000);if(poll!==me)return;fails=0;loaded=true;closed=!!j.config.closed;paintCls();
+      if(!aiUp&&LW.aiSys){aiUp=1;LW.aiSys().then(a=>{if(JSON.stringify(a)!==JSON.stringify(j.config.aiSys||null))return LW.tools("update",{code,secret:m.secret,config:{aiSys:a}});}).catch(()=>{});}
+      const es=j.entries.sort((a,b)=>a.name.localeCompare(b.name,"de"));
+      if(es.length>known&&known)S.pop();known=es.length;
+      $("#cnt").textContent="("+es.length+")";$("#upd").textContent="aktualisiert "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+      const mx=+(j.config.quota&&j.config.quota.feedback)||0,used=+(j.config.used&&j.config.used.feedback)||0,q=$("#fbq");q.hidden=!mx;if(mx){q.textContent="🎟 "+used+" / "+mx+" Rückmeldungen";q.classList.toggle("full",used>=mx);q.title=used>=mx?"Kontingent aufgebraucht – unter „Aufgabe bearbeiten“ erhöhen":"So viele KI-Rückmeldungen hat diese Aufgabe schon verbraucht";}
+      lastEs=es;paintSubs();
+    }catch(e){if(poll!==me)return;fails++;
+      if(e.message==="setup")$("#subs").innerHTML='<p class="err">Apps Script noch nicht eingerichtet.</p>';
+      else if(loaded)$("#upd").textContent="⏳ Server gerade langsam – neuer Versuch läuft automatisch";
+      else $("#subs").innerHTML=fails<3?'<p class="muted">⏳ Der Server antwortet gerade langsam – ich versuche es automatisch noch einmal …</p>':'<p class="err">'+esc(e.message)+' Es wird weiter automatisch versucht.</p>';
+    }finally{if(poll===me){busy=false;clearTimeout(pollT);pollT=setTimeout(tick,fails?Math.min(60000,15000*fails):15000);}}
+  };
+  const tick=()=>{if(poll!==me)return;if(document.hidden){pollT=setTimeout(tick,5000);return;}load();};
+  clearTimeout(pollT);load();
+}
+let gradesAll=false;const gradesShown=new Set();
+function subCard(e,open){
+  const d=e.data||{},f=d.feedback||{},tries=d.attempts?d.attempts.length:0;
+  const lights=(f.criteria||[]).map(c=>`<i class="${c.status}"></i>`).join("");
+  const show=gradesAll||gradesShown.has(e.id);
+  const g=f.grade?(show?`<button type="button" class="grade" data-g="${esc(e.id)}" title="Note wieder verdecken">${esc(gradeShort(f.grade))}</button>`:`<button type="button" class="gcov" data-g="${esc(e.id)}" title="Notenvorschlag aufdecken">🙈 Note</button>`):"";
+  return `<details class="sub" data-id="${esc(e.id)}" ${open?"open":""}><summary><span>${esc(e.name)} <small class="muted">· ${d.words||0} Wörter · ${tries} Abgabe${tries===1?"":"n"}${d.handwritten?" · ✍️ Foto":""}</small></span><span style="display:flex;gap:10px;align-items:center"><span class="lights">${lights}</span>${g}</span></summary>
+  ${f.grade&&show?`<p><b>Notenvorschlag (KI, nur Orientierung):</b> ${esc(gradeLong(f.grade))} – ${esc(f.grade.reason||"")}</p>`:""}
+  ${f.summary?feedbackHtml(f,true,false,d.text||""):`<h3>Text</h3><div class="stu-text">${esc(d.text||"")}</div>`}</details>`;
+}
+/* Lehrkraft fotografiert selbst handschriftliche Texte */
+function selfCorrect(m){
+  let imgs=[];
+  $("#self").innerHTML=`<div class="sheet plain"><h2>📷 Handschriftlichen Text korrigieren lassen</h2><p class="muted">Für Texte, die auf Papier abgegeben wurden. Foto(s) machen, Text prüfen, Rückmeldung erzeugen – landet bei den Abgaben.</p>
+  <label>Name</label><input id="sName" placeholder="z. B. Comet">
+  <div class="btns"><label class="btn ghost" style="margin:0">📷 Foto hinzufügen<input type="file" accept="image/*" capture="environment" multiple hidden id="sFile"></label><button class="btn ghost" id="sRead" disabled>Text erkennen</button></div>
+  <div class="photos" id="sPh"></div><textarea class="essay" id="sText" placeholder="Hier erscheint der erkannte Text – bitte kurz gegenlesen."></textarea>
+  <div class="btns"><button class="btn" id="sGo">Rückmeldung erzeugen</button></div><div id="sMsg"></div></div>`;
+  const paint=()=>{$("#sPh").innerHTML=imgs.map((s,i)=>`<figure><img src="${s}"><button data-i="${i}">×</button></figure>`).join("");$("#sRead").disabled=!imgs.length;
+    $("#sPh").querySelectorAll("button").forEach(b=>b.onclick=()=>{imgs.splice(+b.dataset.i,1);paint();});};
+  $("#sFile").onchange=async e=>{for(const f of [...e.target.files].slice(0,4-imgs.length))imgs.push(await LW.shrink(f));e.target.value="";paint();};
+  $("#sRead").onclick=async()=>{$("#sMsg").innerHTML=working("Lese die Handschrift …");try{const j=await LW.tools("transcribe",{code:m.code,secret:m.secret,images:imgs},120000);$("#sText").value=j.text;$("#sMsg").innerHTML=j.unreadable?`<p class="hint">${j.unreadable} Stelle(n) unleserlich – mit [?] markiert.</p>`:"";}catch(e){$("#sMsg").innerHTML='<p class="err">'+esc(e.message)+"</p>";}};
+  $("#sGo").onclick=async()=>{const text=$("#sText").value,name=$("#sName").value.trim()||"Ohne Namen";if(words(text)<15){$("#sMsg").innerHTML='<p class="err">Text zu kurz.</p>';return;}
+    $("#sMsg").innerHTML=working("Die KI liest und korrigiert …");$("#sGo").disabled=true;
+    try{const j=await LW.tools("feedback",{code:m.code,secret:m.secret,text},120000);
+      await LW.tools("submit",{code:m.code,id:"t-"+Date.now(),name,data:{text,words:words(text),feedback:j.feedback,handwritten:true,attempts:[{at:Date.now(),words:words(text)}]}});
+      S.good();$("#self").innerHTML="";toast("Gespeichert – siehe Abgaben");teacherSession(m.code);
+    }catch(e){$("#sMsg").innerHTML='<p class="err">'+esc(e.message)+"</p>";$("#sGo").disabled=false;}};
+}
+
+/* ================= Rückmeldung anzeigen ================= */
+function working(t){return `<div class="working"><div class="pen">🖋️</div><div class="scribble"></div><p><b>${esc(t)}</b><br><small class="muted">Das dauert meist 20–40 Sekunden.</small></p></div>`;}
+/* Stellen im Text finden: KI liefert "quote" (neu) – sonst Zitate aus dem Kommentar */
+function fbQuoteFrom(t){t=String(t||"");const out=[];
+  for(const re of [/[“„"«]([^”"“»]{4,}?)[”"“»]/g,/‘([^’]{4,}?)’/g,/(?<![A-Za-zÄÖÜäöüß])'([^']{4,}?)'(?![A-Za-zÄÖÜäöüß])/g])for(const m of t.matchAll(re))out.push(m[1]);
+  return out;}
+function fbLocate(text,q,used){
+  q=String(q||"").trim();if(!q||!text)return null;
+  const norm=c=>/[’‘`´]/.test(c)?"'":/[“”„]/.test(c)?'"':/\s/.test(c)?" ":c.toLowerCase();
+  let nt="",map=[];for(let i=0;i<text.length;i++){const c=norm(text[i]);if(c===" "&&nt.endsWith(" "))continue;nt+=c;map.push(i);}
+  const nq=s=>{let o="";for(const ch of s){const c=norm(ch);if(c===" "&&o.endsWith(" "))continue;o+=c;}return o.replace(/^[\s"'.,;:!?…-]+|[\s"'.,;:!?…-]+$/g,"");};
+  const find=x=>{x=nq(x);if(x.length<3)return null;let k=-1,from=0;
+    while((k=nt.indexOf(x,from))>-1){const st=map[k],en=map[k+x.length-1]+1;if(!used||!used.some(u=>u[0]===st))return [st,en];from=k+1;}
+    return null;};
+  const pieces=q.split(/\s*(?:\.\.\.|…|\[\.\.\.\]|\(\.\.\.\))\s*/).filter(Boolean).sort((x,y)=>y.length-x.length);
+  for(const p of pieces){const r=find(p);if(r)return r;}
+  const w=nq(pieces[0]||q).split(" ");
+  if(w.length>6){return find(w.slice(0,5).join(" "))||find(w.slice(-5).join(" "));}
+  return null;
+}
+function fbMarkup(text,anchors){
+  const cuts=new Set([0,text.length]);anchors.forEach(a=>{cuts.add(a.r[0]);cuts.add(a.r[1]);});
+  const pts=[...cuts].sort((x,y)=>x-y);let h="";
+  for(let i=0;i<pts.length-1;i++){const st=pts[i],en=pts[i+1],seg=text.slice(st,en);
+    const on=anchors.filter(a=>a.r[0]<=st&&a.r[1]>=en);
+    if(!on.length){h+=esc(seg);continue;}
+    const bg=on.find(a=>a.bg);const cls=["q"];if(bg)cls.push("bg-"+bg.bg);if(on.some(a=>a.err))cls.push("err");
+    h+=`<mark class="${cls.join(" ")}" data-qm="${on.map(a=>a.id).join(" ")}">${esc(seg)}</mark>`;}
+  return h;
+}
+function feedbackHtml(f,teacher,showGrade,text){
+  const de=(cfgNow&&cfgNow.fbLang==="de")&&!teacher;
+  const L=de?{crit:"Kriterien",good:"Das gelingt dir schon",next:"Deine nächsten Schritte",err:"Sprachliche Fehler",none:"Keine Fehler gefunden – stark!",model:"Mustersatz",level:"Sprachniveau",yt:"Dein Text",tip:"Tippe auf eine Rückmeldung mit 📍 – die Stelle leuchtet im Text auf.",pin:"📍 im Text",miss:"👀 Nicht verpassen:"}
+           :{crit:"Criteria",good:"What works well",next:"Your next steps",err:"Language mistakes",none:"No mistakes found – excellent!",model:"Model sentence",level:"Language level",yt:"Your text",tip:"Point at or tap a comment with 📍 – the passage lights up in your text.",pin:"📍 in text",miss:"👀 Don't miss:"};
+  if(teacher){L.yt="Text";L.tip="Rückmeldung mit 📍 antippen oder mit der Maus darauf zeigen – die Stelle leuchtet im Text auf.";L.pin="📍 im Text";L.miss="👀 Nicht verpassen:";}
+  const off=f.off_topic===true||f.off_topic==="true";
+  text=String(text||"");const anchors=[],used=[];let n=0;
+  const link=(q,bg,err)=>{if(!text)return "";let r=null;for(const x of [].concat(q||[])){r=fbLocate(text,x,err?used:null);if(r)break;}if(!r)return "";const id="a"+(n++);anchors.push({id,r,bg,err});if(err)used.push(r);return id;};
+  const attr=id=>id?` data-q="${id}" class="linked"`:"";
+  const pin=id=>id?`<span class="pin">${L.pin}</span>`:"";
+  const sq=f.strength_quotes||[],nq=f.next_step_quotes||[];
+  const crit=(f.criteria||[]).map(c=>{const id=link([c.quote].concat(fbQuoteFrom(c.comment)),c.status);
+    return `<div class="crit${id?" linked":""}"${id?` data-q="${id}"`:""}><span class="dot ${esc(c.status)}"></span><div><b>${esc(c.label)}${pin(id)}</b><span>${esc(c.comment)}</span></div></div>`;}).join("");
+  const good=(f.strengths||[]).map((s,i)=>{const id=link([sq[i]].concat(fbQuoteFrom(s)),"good");return `<li${attr(id)}>${esc(s)}${pin(id)}</li>`;}).join("");
+  const next=(f.next_steps||[]).map((s,i)=>{const id=link([nq[i]].concat(fbQuoteFrom(s)),"next");return `<li${attr(id)}>${esc(s)}${pin(id)}</li>`;}).join("");
+  const errs=(f.errors||[]).map(e=>{const id=link(e.wrong,"",true);return `<li${attr(id)}><s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b>${pin(id)}<small class="muted">${esc(e.rule||"")}</small></li>`;}).join("");
+  const nG=(f.strengths||[]).length,nN=(f.next_steps||[]).length,nE=(f.errors||[]).length;
+  const miss=`<div class="dontmiss noprint"><b>${L.miss}</b>${nG?`<button type="button" class="g" data-go="good">💪 ${L.good} (${nG})</button>`:""}${nN?`<button type="button" class="n" data-go="next">➡️ ${L.next} (${nN})</button>`:""}<button type="button" class="e" data-go="err">✏️ ${L.err} (${nE})</button>${f.model_sentence?`<button type="button" class="m" data-go="model">🖋️ ${L.model}</button>`:""}</div>`;
+  const main=`${off?`<div class="offtopic">⚠️ <b>${de?"Thema verfehlt":"Off topic"}:</b> ${de?"Dein Text bezieht sich nicht auf die Aufgabe bzw. das bereitgestellte Material. Lies Aufgabe und Material noch einmal genau und schreibe deinen Text dazu.":"Your text does not deal with the task or the material provided. Read the task and the material again carefully and write about them."}</div>`:""}<p style="margin-top:${text?0:14}px">${esc(f.summary||"")}</p>
+  ${miss}
+  <h3>${L.crit}</h3>${crit}
+  <div class="cols"><div class="box good" data-sec="good"><h3>💪 ${L.good}</h3><ul>${good}</ul></div>
+  <div class="box next" data-sec="next"><h3>➡️ ${L.next}</h3><ul>${next}</ul></div></div>
+  <div class="cols"><div class="box" data-sec="err"><h3>✏️ ${L.err}</h3>${nE?`<ul class="errs">${errs}</ul>`:`<p>${L.none}</p>`}</div>
+  <div class="box" data-sec="model"><h3>🖋️ ${L.model}</h3><p class="model">${esc(f.model_sentence||"")}</p>${f.language_level?`<p class="muted">${L.level}: <b>${esc(f.language_level)}</b></p>`:""}${showGrade&&f.grade?`<p><span class="grade">${esc(gradeShort(f.grade))}</span></p>`:""}</div></div>`;
+  if(!text)return `<div class="fbgrid">${main}</div>`;
+  return `<div class="fbgrid two"><aside class="fbtext"><div class="fbtext-h"><h3>📄 ${L.yt}</h3>${anchors.length?`<small class="muted">${L.tip}</small>`:""}</div><div class="fbtext-b">${fbMarkup(text,anchors)}</div></aside><div class="fbmain">${main}</div></div>`;
+}
+/* Verknüpfung Rückmeldung ⇄ Textstelle (Maus: Zeigen · Touch/Klick: antippen) */
+(function(){
+  const narrow=()=>matchMedia("(max-width:860px)").matches;
+  const clear=g=>g.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));
+  const light=(g,ids,scroll)=>{clear(g);let first=null;
+    ids.forEach(id=>{g.querySelectorAll(`[data-q="${id}"]`).forEach(x=>x.classList.add("on"));
+      g.querySelectorAll("mark[data-qm]").forEach(m=>{if(m.dataset.qm.split(" ").includes(id)){m.classList.add("on");first=first||m;}});});
+    if(!first||!scroll)return;
+    const pane=g.querySelector(".fbtext-b");
+    if(scroll==="page")first.scrollIntoView({behavior:"smooth",block:"center"});
+    else if(pane&&pane.scrollHeight>pane.clientHeight+4){const pr=pane.getBoundingClientRect(),mr=first.getBoundingClientRect();
+      if(mr.top<pr.top+20||mr.bottom>pr.bottom-20)pane.scrollTop+=mr.top-pr.top-pane.clientHeight/3;}
+  };
+  let pinned=null;
+  document.addEventListener("mouseover",e=>{if(pinned||!matchMedia("(hover:hover)").matches)return;const g=e.target.closest&&e.target.closest(".fbgrid.two");if(!g)return;
+    const it=e.target.closest("[data-q]"),mk=e.target.closest("mark[data-qm]");
+    if(it)light(g,[it.dataset.q],narrow()?null:"pane");else if(mk)light(g,mk.dataset.qm.split(" "),null);else clear(g);});
+  document.addEventListener("click",e=>{
+    const go=e.target.closest&&e.target.closest(".dontmiss [data-go]");
+    if(go){const root=go.closest(".fbgrid")||document,box=root.querySelector(`[data-sec="${go.dataset.go}"]`);if(box){box.scrollIntoView({behavior:"smooth",block:"center"});box.classList.remove("flash");void box.offsetWidth;box.classList.add("flash");}return;}
+    const g=e.target.closest&&e.target.closest(".fbgrid.two");if(!g){if(pinned){document.querySelectorAll(".fbgrid .on").forEach(x=>x.classList.remove("on"));pinned=null;}return;}
+    const it=e.target.closest("[data-q]"),mk=e.target.closest("mark[data-qm]");
+    if(it){if(pinned===it){pinned=null;clear(g);return;}pinned=it;light(g,[it.dataset.q],narrow()?"page":"pane");return;}
+    if(mk){const ids=mk.dataset.qm.split(" ");pinned=null;light(g,ids,null);const t=g.querySelector(`[data-q="${ids[0]}"]`);if(t)t.scrollIntoView({behavior:"smooth",block:"center"});return;}
+    pinned=null;clear(g);
+  });
+})();
+
+/* ============ Lernende ================= */
+let cfgNow=null;
+function studentStart(msg){
+  const pre=new URLSearchParams(location.search).get("code")||"";
+  const d=LW.load(DRAFT,null);
+  app.innerHTML=`<h1>The Writing Workshop <span class="hand">get feedback!</span></h1>
+  <p class="lede">Type your text or take a photo of your handwritten text – you'll get personal feedback in a few seconds.</p>
+  ${msg?`<p class="err">${esc(msg)}</p>`:""}
+  <div class="lw-tnote" style="margin:14px 0;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.92);color:#1b2638;font:15px/1.5 system-ui,-apple-system,sans-serif;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="font-size:26px">👩‍🏫</span><span style="flex:1;min-width:220px"><b>Sie sind Lehrkraft?</b> Den Code bekommen die Lernenden von Ihnen: Sie legen in der <b>Lehrkraft-Ansicht</b> eine Aufgabe an – dann erscheinen Code und QR-Code zum Zeigen am Beamer.</span><a href="#lehrer" style="background:#1b2638;color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:12px">Zur Lehrkraft-Ansicht →</a></div><div class="sheet"><div class="row"><div><label>Code from your teacher</label><input id="cCode" value="${esc(pre||(d&&d.code)||"")}" maxlength="6" style="text-transform:uppercase;font-size:24px;letter-spacing:.15em;font-weight:800" autocomplete="off"></div>
+  <div><label>Your first name</label><input id="cName" value="${esc((d&&d.name)||"")}" maxlength="40" autocomplete="off"></div></div>
+  <div class="btns"><button class="btn" id="cGo">Let's write ✍️</button></div><div id="cMsg"></div></div>`;
+  $("#cGo").onclick=async()=>{const code=$("#cCode").value.trim().toUpperCase(),name=$("#cName").value.trim();
+    if(!code||!name){$("#cMsg").innerHTML='<p class="err">Please enter the code and your name.</p>';return;}
+    $("#cGo").disabled=true;$("#cGo").textContent="Checking …";
+    try{const j=await LW.tools("session",{code});if(j.kind!=="write")throw new Error("Code nicht gefunden");cfgNow=j.config;
+      const old=LW.load(DRAFT,null);const keep=old&&old.code===code&&old.name===name;
+      LW.save(DRAFT,keep?old:{code,name,id:"s-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:"",attempts:[],last:null});
+      S.jingle();writeView();
+    }catch(e){$("#cMsg").innerHTML='<p class="err">'+esc(e.message==="setup"?"This page is not set up yet – please tell your teacher.":e.message==="Code nicht gefunden"?"Code not found – please check it.":e.message)+"</p>";$("#cGo").disabled=false;$("#cGo").textContent="Let's write ✍️";}};
+}
+function writeView(){
+  const d=LW.load(DRAFT,null),c=cfgNow,left=c.tries-d.attempts.length;let imgs=[];
+  app.innerHTML=`<div class="sheet plain"><div class="fb-head"><h2>${esc(c.title)}</h2><small class="muted">${esc(d.name)} · Code ${esc(d.code)}</small></div>
+  <p><b>${c.fbLang==="de"?"Aufgabe":"Task"}:</b> ${esc(c.task)}</p><p class="muted">${c.subject?esc(c.subject)+" · ":""}${esc(c.type)}${c.words?" · "+esc(c.words):""} · ${esc(c.level)}</p>
+  ${c.studentMaterial?`<details class="matbox" open style="margin:10px 0"><summary>📄 ${c.fbLang==="de"?"Material / Textgrundlage anzeigen":"Show material / source text"}</summary><div class="matview">${esc(c.studentMaterial)}</div></details>`:""}
+  <details><summary style="cursor:pointer;font-weight:800">✅ ${c.fbLang==="de"?"Worauf dein Text geprüft wird":"What your text is checked for"}</summary><ul>${c.criteria.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details></div>
+  <div id="fbArea">${d.last?`<div class="sheet plain wide"><div class="fb-head"><h2>Your feedback</h2><span class="stamp">${d.attempts.length===c.tries?"final check ✔":"check "+d.attempts.length+" of "+c.tries}</span></div>${feedbackHtml(d.last,false,c.showGrade,d.lastText||d.text)}</div>`:""}</div>
+  ${left>0?`<div class="sheet"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${d.attempts.length?"Improve your text":"Your text"}</h2><button type="button" class="pill lang-toggle" id="wLang" title="Spellcheck language / Rechtschreibprüfung">${(c.fbLang==="de")?"🇩🇪 Deutsch":"🇬🇧 English"}</button></div>
+  <div class="btns" style="margin-top:10px"><label class="btn ghost" style="margin:0">📷 Photo of handwritten text<input type="file" accept="image/*" capture="environment" multiple hidden id="wFile"></label></div>
+  <div class="photos" id="wPh"></div><div id="wRead"></div>
+  <textarea class="essay" id="wText" lang="${c.fbLang==="de"?"de":"en"}" spellcheck="true" placeholder="Write here …">${esc(d.text)}</textarea><div class="count" id="wCnt"></div>
+  <div class="btns"><button class="btn" id="wGo">Get feedback (${left} ${left===1?"try":"tries"} left)</button></div><div id="wMsg"></div></div>`
+  :`<div class="sheet plain"><p><b>All done!</b> Your teacher can see your final text and your feedback. 🎉</p></div>`}`;
+  if(left<=0)return;
+  const ta=$("#wText"),cnt=()=>{const n=words(ta.value);$("#wCnt").textContent=n+" words";$("#wCnt").classList.toggle("ok",n>=60);};
+  if($("#wLang"))$("#wLang").onclick=()=>{const next=ta.lang==="de"?"en":"de";ta.lang=next;document.documentElement.lang=next;$("#wLang").textContent=next==="de"?"🇩🇪 Deutsch":"🇬🇧 English";toast(next==="de"?"🇩🇪 Rechtschreibprüfung: Deutsch":"🇬🇧 Spellcheck: English");};
+  let tt;ta.oninput=()=>{cnt();clearTimeout(tt);tt=setTimeout(()=>{const x=LW.load(DRAFT,{});x.text=ta.value;LW.save(DRAFT,x);},400);};cnt();
+  const paint=()=>{$("#wPh").innerHTML=imgs.map((s,i)=>`<figure><img src="${s}"><button data-i="${i}">×</button></figure>`).join("")+(imgs.length?`<button class="btn" id="wOcr" style="align-self:center">Read my handwriting</button>`:"");
+    $("#wPh").querySelectorAll("figure button").forEach(b=>b.onclick=()=>{imgs.splice(+b.dataset.i,1);paint();});
+    const o=$("#wOcr");if(o)o.onclick=ocr;};
+  $("#wFile").onchange=async e=>{try{for(const f of [...e.target.files].slice(0,4-imgs.length))imgs.push(await LW.shrink(f));}catch(err){toast(err.message);}e.target.value="";paint();
+    if(imgs.length)$("#wRead").innerHTML='<p class="hint">Got all pages? Then tap <b>Read my handwriting</b>. (max. 4 photos)</p>';};
+  const ocr=async()=>{$("#wRead").innerHTML=working("Reading your handwriting …");S.whoosh();
+    try{const j=await LW.tools("transcribe",{code:d.code,images:imgs},120000);
+      ta.value=ta.value.trim()?ta.value.trim()+"\n\n"+j.text:j.text;ta.oninput();imgs=[];paint();S.pop();
+      $("#wRead").innerHTML=`<p class="hint">✍️ Done! Please <b>read the text in the box carefully</b> and correct reading mistakes (not your own mistakes 😉).${j.unreadable?" <b>"+j.unreadable+" word(s)</b> could not be read – they are marked [?].":""}</p>`;
+    }catch(e){$("#wRead").innerHTML='<p class="err">'+esc(e.message)+"</p>";}};
+  $("#wGo").onclick=async()=>{const text=ta.value.trim();if(words(text)<15){$("#wMsg").innerHTML='<p class="err">Your text is too short for feedback.</p>';return;}
+    $("#wGo").disabled=true;$("#wMsg").innerHTML=working("Your teacher's assistant is reading …");$("#wMsg").scrollIntoView({behavior:"smooth",block:"center"});
+    try{const j=await LW.tools("feedback",{code:d.code,text},120000);
+      const x=LW.load(DRAFT,{});x.text=text;x.lastText=text;x.last=j.feedback;x.attempts.push({at:Date.now(),words:j.feedback.words});LW.save(DRAFT,x);
+      await LW.tools("submit",{code:d.code,id:x.id,name:x.name,data:{text,words:j.feedback.words,feedback:j.feedback,attempts:x.attempts,handwritten:!!imgs.length||undefined}}).catch(()=>{});
+      const reds=(j.feedback.criteria||[]).filter(c=>c.status==="red").length;reds?S.pop():S.fanfare();
+      writeView();$("#fbArea").scrollIntoView({behavior:"smooth"});
+    }catch(e){$("#wMsg").innerHTML='<p class="err">'+esc(e.message)+"</p>";$("#wGo").disabled=false;}};
+}
+
+function route(){
+  poll=null;clearTimeout(pollT);paintWho();
+  if(isTeacher()){$("#who").hidden=false;document.documentElement.lang="de";const hp=location.hash.split("/"),code=hp[1];return code?(hp[2]==="bearbeiten"?editTask(code):teacherSession(code)):teacherHome();}
+  document.documentElement.lang="en";
+  if(location.hash==="#schueler"||new URLSearchParams(location.search).get("code")||LW.load(DRAFT,null)){$("#who").hidden=false;return studentStart();}
+  $("#who").hidden=true;document.documentElement.lang="de";chooser();
+}
+route();
+LW.help("Schreibwerkstatt – so geht's","KI-Rückmeldung zu Texten von Lernenden – wie FelloFish, nur in deiner Lerngalaxie.",LW.steps(STEPS)+`<h3>Einstellungen beim Anlegen</h3><ul><li><b>Textsorte:</b> wählt passende Kriterien vor (bei „Analysis“ z. B. These ohne Titel/Autor/Jahr, PEEL, kein I/we/you).</li><li><b>Abgaben pro Person:</b> „2“ = Entwurf mit Feedback + überarbeitete Endfassung.</li><li><b>Rückmeldungen insgesamt:</b> begrenzt die KI-Rückmeldungen der ganzen Aufgabe (alle Lernenden zusammen). Den Stand siehst du bei den Abgaben (🎟); erhöhen kannst du über „Aufgabe bearbeiten“.</li><li><b>Noten in deiner Ansicht:</b> sind erst verdeckt (🙈 Note) – antippen deckt sie einzeln auf, „👁 Alle Noten aufdecken“ alle auf einmal. Beim nächsten Öffnen sind sie wieder verdeckt.</li><li><b>Hinweise an die KI:</b> z. B. „Achte besonders auf if-clauses“ – sehen die Lernenden nicht.</li><li><b>Notenvorschlag:</b> sieht standardmäßig nur du (grobe Orientierung, keine Note!).</li></ul>
+<h3>Gut zu wissen</h3><ul><li>Eine Rückmeldung kostet grob 2–4 Cent über deinen Claude-Schlüssel.</li><li>Datenschutz: nur Vornamen verwenden, keine persönlichen Inhalte.</li><li>„🔒 Abgabe beenden“ schließt die Aufgabe für neue Abgaben.</li><li>„🖨 Drucken“ druckt alle Texte mit Feedback.</li></ul>`);
+}
+</script>
+<script src="/timer-widget.js?v=20261202-2" defer></script>
+</body>
+</html>

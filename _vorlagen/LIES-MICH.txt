@@ -1,0 +1,93 @@
+LERNGALAXIE-VORLAGE – deine eigene Lerngalaxie
+==============================================
+
+Das ist eine komplette Kopie der Lerngalaxie mit über 20 fertigen Seiten (Stand: 14. Dezember 2026):
+  🧰 Nützliches – Timer (auch als Mini-Timer auf anderen Seiten), Freiwilligen-Automat, Ideen-Board,
+                  Schreibwerkstatt, Arbeitsblatt-Werkstatt, Statement-Wand, QR-Code-Generator
+  🪧 NEU: Statement-Wand – Mini-Präsentation für den Beamer (Ordner statement-wand/): Statements, Fragen,
+         Meinungslinie, Zwei Seiten, Vier Ecken – die Lernenden positionieren sich im Raum;
+         weiter mit Pfeiltasten, Presenter oder Wischen, Text live an der Wand ändern
+  📱 NEU: QR-Code-Generator (Ordner qr-code/): aus jedem Link einen QR-Code – groß am Beamer, als Bild,
+         kopieren oder drucken, auch ein Druckblatt mit vielen Codes. Läuft ohne Script und kostenlos.
+         Das Logo in der Mitte ist die Datei qr-code/tsst-emblem.png – zum Austauschen einfach ersetzen.
+  🔐 Escape Rooms · 📚 Grammatik-Trainer
+  🇬🇧 Englisch-Werkzeuge – Listening Studio (Hörverstehen), Vocab Voyager, Exit Ticket, Talk Roulette …
+  🏃 Sport-Seiten (Fitness-Test, Zirkeltraining, Turnierplaner …)
+  🚀 NEU: Lerngalaxie Academy – eine eigene Seite NUR für eure Lernenden (Ordner academy/),
+         mit Fortschrittsanzeige „Galaxie bereist … %“ (wird nur auf dem Gerät gespeichert)
+  🛰️ NEU: Vocab Voyager – Vokabeln allein üben wie in einer Sprach-App (Ordner academy/vokabeln/):
+         Lektionen, Wiederholung nach Lernstand, Vokabeltest mit Note · 17 Wortpakete + eigene Listen
+         (eintippen, per KI, aus einem Text/Foto, per Link/QR an die Klasse) · Vokabelliste als Word/PDF
+Namen der Lernenden sind durch Fantasienamen ersetzt (Pixel, Turbo, Nugget …), die Lehrkraft heißt „Herr Muster“.
+
+SO WIRD SIE ZU DEINER (am einfachsten mit Claude)
+  1. Diese Zip-Datei in euren Ordner „Lernwelten“ legen – NICHT entpacken.
+  2. Neuen Chat bei Claude öffnen, die Zip hineinziehen und sagen:
+     „Hier ist meine Lerngalaxie-Vorlage. Mach daraus meine eigene Lerngalaxie:
+      Name ‚[z. B. Frau Kuhlmanns Lernwelt]‘, Fach [z. B. Holzbautechnik] –
+      nimm meine Übungsseite und meinen Escape Room aus der Fortbildung mit auf –
+      und stell sie auf meiner GitHub-Seite online.“
+     Euer Google-Script aus der Fortbildung (B2) übernimmt Claude automatisch – ihr müsst nichts neu einrichten.
+  3. Danach einfach weitersprechen, z. B.:
+     „Lösche alle Englisch-Räume.“ · „Benenne ‚Herr Muster‘ in ‚Frau Kuhlmann‘ um.“ ·
+     „Füge einen Reiter ‚Holzbau‘ hinzu.“ · „Bau mir stattdessen einen Escape Room zu Bremsanlagen.“
+
+WAS FUNKTIONIERT SOFORT – UND WAS ERST MIT GOOGLE-SCRIPT?
+  Sofort:  Übungsseiten, Grammatik-Trainer, Talk Roulette, Vokabel-Duell, Sport-Seiten,
+           Freiwilligen-Automat, Timer, Arbeitsblatt-Werkstatt (alles, was nur auf einem Gerät läuft).
+  Mit EINEM eigenen Google-Script (apps-script/lerngalaxie.gs – einmal einrichten, ca. 10 Min., Claude hilft):
+           Live-Ranking und Lehrkraft-Ansicht der Escape Rooms, Exit Ticket, Schreibwerkstatt,
+           Word Fighters, Slay the Dragon Part 2, das Ideen-Board (Pinnwand wie Padlet/TaskCards) und das Listening Studio.
+           Die Statement-Wand läuft auch ohne Script (dann nur auf einem Gerät) – mit Script sind die Sätze
+           auf allen eigenen Geräten da („📱 Auf anderem Gerät öffnen“).
+           Habt ihr das Script schon aus der Fortbildung (B2)? Dann einfach dieselbe Adresse weiterverwenden – fertig.
+  KI-Rückmeldung, KI-Karten und Listening Studio: brauchen zusätzlich einen eigenen KI-Schlüssel
+           im Script (ANTHROPIC_API_KEY, siehe Fortbildung, Teil C) – mit Tageslimit als Kostenbremse (AI_DAILY_LIMIT).
+  Optional: MP3-Dateien mit natürlichen Stimmen im Listening Studio – Script-Eigenschaft GOOGLE_TTS_KEY
+           (Anleitung direkt im Listening Studio unter „Natürliche Stimmen einrichten“). Ohne Schlüssel
+           liest das Gerät den Hörtext vor.
+
+Start-Passwort der Lehrkraft-Ansicht in ALLEN Räumen: lehrer
+(Vergessen? Claude fragen: „Setz das Lehrkraft-Passwort meines Escape Rooms … zurück.“)   ·   Lehrercode zum Überspringen: SKIP
+(bitte gleich in der Lehrkraft-Ansicht unter „Einstellungen“ ändern – gilt dann sofort auf allen Geräten der Lernenden).
+
+Fragen? Claude fragen – oder Brian Jaeger.
+
+
+🚀 GALAXY ACADEMY – EURE SEITE FÜR LERNENDE
+  Eure Lerngalaxie ist euer Lehrerzimmer. Die Lerngalaxie Academy ist der Eingang für die Lernenden:
+  Dort stehen nur die Seiten, die ihr freigebt (Escape Rooms, Grammatik-Trainer, Abi-Training mit
+  Text- und Cartoon-Analyse-Trainer, Listening, Vocab Voyager, Word Fighters …) – keine Lehrkraft-Werkzeuge.
+  - Adresse für die Lernenden:  https://eure-adresse.github.io/academy/
+    QR-Code für den Beamer: auf der Startseite die Kachel „Lerngalaxie Academy“ → „QR-Code zeigen“.
+  - Abgeschlossen: Alle „Zurück“-Knöpfe in den Räumen führen Lernende in die Academy – nie auf eure Startseite.
+  - Selbst gestalten, z. B. mit Claude: „Nimm in meine Lerngalaxie Academy meinen Escape Room zu Bremsanlagen auf“ ·
+    „Lösch die Englisch-Räume aus der Academy“ · „Benenne die Academy in ‚Holzbau-Akademie‘ um“.
+  - Mit Sphärenklang (Knopf oben) und einer Planetenoberfläche, die beim Runterscrollen auftaucht.
+
+🔑 LEHRKRAFT-SCHUTZ (Passwort für eure Startseite und die Werkzeuge)
+  Startseite, Timer, Automat, Listening Studio, Arbeitsblatt-Werkstatt usw. sind mit einem Passwort geschützt.
+  Lernende sehen dort nur einen Knopf „Zur Lerngalaxie Academy“. Ihr gebt das Passwort einmal pro Gerät ein – fertig.
+  Start-Passwort: lehrer  →  bitte gleich ändern. Sagt dazu einfach Claude: „Ändere das Passwort meiner Lerngalaxie.“
+  PASSWORT VERGESSEN? Kein Problem – in der Passwort-Abfrage auf „Passwort vergessen?“ tippen, oder direkt Claude
+  (euer eigenes Konto, mit dem eure Lerngalaxie verbunden ist) schreiben:
+     „Ich habe das Passwort meiner Lerngalaxie vergessen. Setz es bitte neu.“
+  Claude setzt ein neues Passwort – fertig. Lernende können das nicht, weil sie keinen Zugang zu eurem Claude haben.
+
+🎧 LISTENING STUDIO – NEU
+  Echte Aufnahmen (auch YouTube) oder KI-Hörtext, eigene MP3 hochladen, wählbare Klausur-Aufgaben,
+  Aufgaben einzeln bearbeiten, Download als PDF und Word. Für eigene MP3-Dateien braucht euer Google-Script
+  den neuesten Stand (apps-script/lerngalaxie.gs): Code ersetzen → speichern → Bereitstellungen verwalten → ✏️ →
+  Neue Version. Die Adresse bleibt gleich.
+
+
+WICHTIG: GROSS- UND KLEINSCHREIBUNG
+  GitHub unterscheidet groß und klein. Deshalb gilt überall:
+  - Jede Seite heißt  index.html  – alles klein (nicht Index.html).
+  - Ordner- und Dateinamen klein, ohne Leerzeichen und Umlaute (z. B.  if-clauses/  statt  If Clauses/ ).
+  - Eure Adresse ist immer klein:  https://benutzername.github.io
+  - Im Google-Script-Editor heißt die Datei  Code.gs  – so lassen, nur den Inhalt ersetzen.
+  Am einfachsten: Claude legt alles selbst an. Müsst ihr doch etwas abtippen, genau so wie gezeigt.
+  Seite zeigt „404“? Fast immer ein Großbuchstabe – Screenshot an Claude.
+
+Tipp: Vor jedem Löschen (Namen, Klassen, Karten …) fragen die Seiten kurz nach – nichts verschwindet aus Versehen.

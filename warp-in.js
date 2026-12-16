@@ -1,0 +1,212 @@
+/* Jana Köchlings Lernwelt – Warp-Reise zwischen den Seiten (Abflug + Ankunft in einem).
+   Wird auf jeder Seite direkt nach <body> eingebunden:  <script src="/warp-in.js"></script>
+   - Abflug: Klick auf einen Link zu einer anderen Seite der Lerngalaxie (keine Downloads, keine
+     neuen Tabs, keine fremden Seiten) → Sternentunnel öffnet sich, „Reise zu … <Ziel>“.
+     Eigener Zieltext: data-warp-title="…", eigenes Symbol: data-warp-ico="…", ausnehmen: data-no-warp.
+     Andere Skripte können LWWarp.go(url, {ico, ttl, x, y}) aufrufen.
+   - Ankunft: Die Zielseite zeigt sofort denselben Tunnel mit genau demselben Text (gleiche Schrift,
+     gleiche Stelle), bremst sanft ab und blendet dann die Seite ein – ohne Zwischenbild. */
+/* Lerngalaxie Academy – abgeschlossenes System für Lernende:
+   Auf jedem Gerät, das NICHT als Lehrkraft entsperrt ist, führen alle Links zur Startseite der Lerngalaxie
+   („← Lerngalaxie“, „/#escape“ …) in die Lerngalaxie Academy. Lernende landen so nie auf der
+   Lehrkraft-Startseite – egal, ob sie über die Academy oder direkt per QR-Code/Link in einen Raum gekommen sind.
+   Entsperrte Lehrkraft-Geräte (Passwort, siehe /lib/lw-gate.js) bleiben unverändert. */
+(function () {
+  try { if (localStorage.getItem("lw-teacher")) return; } catch (e) { return; }
+    var MAP = { deutsch: "deutsch", daz: "daz", politik: "politik" };
+  var HOME = /^\/(index\.html)?(#[\w-]*)?$/i, ORIGIN = location.origin;
+  function swap(t) { return t.replace(/(?:[A-ZÄÖÜ][\wäöüß]*\s){0,2}Lerngalaxie/g, "Lerngalaxie Academy"); }
+  function fix(a) {
+    var h = a && a.getAttribute && a.getAttribute("href");
+    if (h != null && h.indexOf(ORIGIN + "/") === 0) h = h.slice(ORIGIN.length);
+    if (h == null || !HOME.test(h)) return;
+    var tab = MAP[(h.split("#")[1] || "")];
+    a.setAttribute("href", "/academy/" + (tab ? "#" + tab : ""));
+    a.setAttribute("data-warp-title", "Lerngalaxie Academy"); a.setAttribute("data-warp-ico", "🚀");
+    if (a.title) a.title = swap(a.title);
+    var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (/Lerngalaxie/.test(n.nodeValue)) n.nodeValue = swap(n.nodeValue);
+  }
+  addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest("a[href]"); if (a) fix(a); }, true);
+  function all() { var l = document.querySelectorAll("a[href]"); for (var i = 0; i < l.length; i++) fix(l[i]); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all); else all();
+  /* später per Script eingefügte Zurück-Links ebenfalls umbiegen */
+  var busy = false;
+  try { new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { busy = false; all(); }, 300); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+})();
+(function () {
+  if (window.LWWarp) return;
+  var D = document, H = D.documentElement;
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var KEY = "lw-trip", BG = "radial-gradient(circle at 50% 50%,#1a2f4f,#060d18 70%)";
+  var FONT_T = "600 clamp(28px,5vw,46px)/1.15 Georgia,'Times New Roman',serif";
+  var FONT_L = "600 15px/1.2 system-ui,'Segoe UI',Roboto,Arial,sans-serif";
+  var DEMO = /^\/demo(\/|$)/;
+
+  /* ---------- gemeinsames Aussehen ----------
+     Alle Bewegungen laufen als CSS-Animationen (transform/opacity) – die erledigt die Grafikkarte,
+     deshalb ruckelt nichts, auch wenn die neue Seite im Hintergrund gerade viel lädt. */
+  var CSS = "@keyframes lwwIn{0%{transform:scale(.25);opacity:0}25%{opacity:.95}100%{transform:scale(2.6);opacity:0}}" +
+    "@keyframes lwwOut{0%{transform:scale(.7);opacity:.95}100%{transform:scale(2.2);opacity:0}}" +
+    "@keyframes lwwSpin{to{transform:rotate(8deg)}}" +
+    ".lww{position:fixed;inset:0;z-index:2147483647;pointer-events:auto;overflow:hidden;contain:strict}" +
+    ".lww .bgc{position:absolute;border-radius:50%;background:" + BG + ";will-change:transform}" +
+    ".lww .rot{position:absolute;inset:0;animation:lwwSpin 6s linear both}" +
+    ".lww canvas{position:absolute;left:50%;top:50%;will-change:transform,opacity;opacity:0}" +
+    ".lww .lab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#fff;padding:20px;will-change:opacity,transform}" +
+    ".lww .ico{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:60px;line-height:1;background:radial-gradient(circle at 35% 30%,#fff7e6,#e7c08d 60%,#c8955a);box-shadow:0 0 60px 10px rgba(216,173,116,.45)}" +
+    ".lww .l{font:" + FONT_L + ";color:#f1d9b0;letter-spacing:.02em}" +
+    ".lww .t{font:" + FONT_T + ";max-width:16em;text-shadow:0 2px 18px rgba(0,0,0,.4)}";
+  function addCss() {
+    if (D.getElementById("lww-css")) return;
+    var st = D.createElement("style"); st.id = "lww-css"; st.textContent = CSS;
+    (D.head || H).appendChild(st);
+  }
+  /* ein Bild voller Sternenstreifen (einmal gezeichnet, danach nur noch skaliert) */
+  function streakCanvas(seed) {
+    var dpr = 1, w = innerWidth, h = innerHeight, R = Math.hypot(w, h) / 2;
+    var c = D.createElement("canvas"); c.width = Math.round(2 * R * dpr); c.height = Math.round(2 * R * dpr);
+    c.style.width = 2 * R + "px"; c.style.height = 2 * R + "px"; c.style.marginLeft = -R + "px"; c.style.marginTop = -R + "px";
+    var x = c.getContext("2d"), m = R * dpr; x.lineCap = "round";
+    for (var i = 0; i < 150; i++) {
+      var a = Math.random() * Math.PI * 2, d0 = (Math.random() * .8 + .06) * m, len = (Math.random() * .45 + .18) * m * (d0 / m + .25);
+      x.strokeStyle = Math.random() < .25 ? "rgba(241,217,176," + (Math.random() * .5 + .45) + ")" : "rgba(220,232,255," + (Math.random() * .5 + .45) + ")";
+      x.lineWidth = (Math.random() * 2 + .8) * dpr * (d0 / m + .45);
+      x.beginPath(); x.moveTo(m + Math.cos(a) * d0, m + Math.sin(a) * d0); x.lineTo(m + Math.cos(a) * (d0 + len), m + Math.sin(a) * (d0 + len)); x.stroke();
+    }
+    return c;
+  }
+  function build(t) {
+    addCss();
+    var o = D.createElement("div"); o.className = "lww"; o.setAttribute("aria-hidden", "true");
+    var bg = D.createElement("div"); bg.className = "bgc";
+    var rot = D.createElement("div"); rot.className = "rot";
+    var cs = [streakCanvas(), streakCanvas(), streakCanvas(), streakCanvas()];
+    cs.forEach(function (c) { rot.appendChild(c); });
+    var lab = D.createElement("div"); lab.className = "lab";
+    var ico = D.createElement("div"); ico.className = "ico";
+    if (t.img) { var im = D.createElement("img"); im.src = t.img; im.alt = ""; im.style.cssText = "width:84%;height:84%;object-fit:contain;border-radius:24%;display:block"; ico.appendChild(im); } else ico.textContent = t.ico || "🪐";
+    var l = D.createElement("div"); l.className = "l"; l.textContent = "Reise zu …";
+    var h = D.createElement("div"); h.className = "t"; h.textContent = t.ttl || "nächste Station";
+    lab.appendChild(ico); lab.appendChild(l); lab.appendChild(h);
+    o.appendChild(bg); o.appendChild(rot); o.appendChild(lab);
+    return { o: o, bg: bg, cs: cs, lab: lab };
+  }
+  function sizeBg(bg, cx, cy) {
+    var R = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 4;
+    bg.style.width = bg.style.height = 2 * R + "px"; bg.style.left = cx - R + "px"; bg.style.top = cy - R + "px";
+    bg.style.background = "radial-gradient(circle at 50% 50%,#1a2f4f 0,#060d18 " + Math.round(Math.min(innerWidth, innerHeight) * .7) + "px)";
+  }
+
+  /* ---------- Speicher (Demo-Seiten haben einen eigenen Bereich "demo:") ---------- */
+  function putTrip(url, t) {
+    var key = (DEMO.test(url.pathname) ? "demo:" : "") + KEY, v = JSON.stringify({ ico: t.ico, img: t.img || "", ttl: t.ttl, at: Date.now() });
+    try { if (window.__demoRawSS) window.__demoRawSS.set(key, v); else sessionStorage.setItem(key, v); } catch (e) {}
+  }
+  function takeTrip() {
+    try { var v = sessionStorage.getItem(KEY); if (!v) return null; sessionStorage.removeItem(KEY); var t = JSON.parse(v); return Date.now() - t.at < 20000 ? t : null; } catch (e) { return null; }
+  }
+
+  /* ---------- Abflug (ca. 2 s): Kreis öffnet sich, Streifen werden immer schneller ---------- */
+  var leaving = false;
+  function go(href, t) {
+    var u; try { u = new URL(href, location.href); } catch (e) { location.href = href; return; }
+    t = t || {};
+    putTrip(u, t);
+    if (calm || leaving) { location.href = u.href; return; }
+    leaving = true;
+    var cx = t.x == null ? innerWidth / 2 : t.x, cy = t.y == null ? innerHeight / 2 : t.y;
+    var v = build(t), o = v.o;
+    sizeBg(v.bg, cx, cy);
+    v.bg.style.transform = "scale(0)"; v.bg.style.transition = "transform 1s cubic-bezier(.55,0,.35,1)";
+    v.lab.style.opacity = "0"; v.lab.style.transform = "scale(.92)";
+    v.lab.style.transition = "opacity .7s ease-out .55s,transform 1.3s cubic-bezier(.2,.8,.3,1) .55s";
+    /* Streifen: nacheinander, jedes Mal schneller → Beschleunigung */
+    var plan = [[.35, 1.5], [.75, 1.25], [1.1, 1.0], [1.4, .85]];
+    v.cs.forEach(function (c, i) { c.style.animation = "lwwIn " + plan[i][1] + "s cubic-bezier(.5,0,.9,.6) " + plan[i][0] + "s both"; });
+    (D.body || H).appendChild(o);
+    void o.offsetWidth;
+    v.bg.style.transform = "scale(1)";
+    v.lab.style.opacity = "1"; v.lab.style.transform = "scale(1)";
+    if (!window.__lwOwnSound) whoosh();
+    /* sobald alles bedeckt ist, die alte Seite nicht mehr zeichnen lassen (spart Rechenzeit) */
+    setTimeout(function () { if (D.body) Array.prototype.forEach.call(D.body.children, function (el) { if (el !== o) el.style.visibility = "hidden"; }); }, 1050);
+    setTimeout(function () { location.href = u.href; }, 2000);
+    addEventListener("pageshow", function (e) {
+      if (!e.persisted) return; leaving = false; if (o.parentNode) o.parentNode.removeChild(o);
+      if (D.body) Array.prototype.forEach.call(D.body.children, function (el) { el.style.visibility = ""; });
+    });
+  }
+  function whoosh() {
+    try {
+      if (localStorage.getItem("lw-sfx") === "0") return;
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var ac = new AC(), t = ac.currentTime, n = ac.sampleRate * 2, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      var src = ac.createBufferSource(); src.buffer = buf;
+      var f = ac.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 1.2; f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(3200, t + 1.9);
+      var g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 1.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 2);
+      src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t); src.stop(t + 2);
+    } catch (e) {}
+  }
+
+  /* ---------- Ankunft (ca. 2,8 s): gleiches Bild, Streifen werden langsamer, Seite blendet weich ein ---------- */
+  var trip = takeTrip();
+  if (trip && !calm) {
+    H.style.background = "#060d18";
+    var v = build(trip), o = v.o;
+    sizeBg(v.bg, innerWidth / 2, innerHeight / 2);
+    /* schon in voller Fahrt (negative Verzögerung), jede Welle langsamer als die vorige */
+    var plan = [[-.45, .9], [-.1, 1.25], [.3, 1.7], [.8, 2.2]];
+    v.cs.forEach(function (c, i) { c.style.animation = "lwwOut " + plan[i][1] + "s cubic-bezier(.15,.6,.35,1) " + plan[i][0] + "s both"; });
+    H.appendChild(o);
+    setTimeout(function () {
+      v.lab.style.transition = "opacity .9s ease-in-out,transform 1.2s ease-in-out";
+      v.lab.style.opacity = "0"; v.lab.style.transform = "scale(1.05)";
+    }, 1000);
+    setTimeout(function () {
+      H.style.background = "";
+      o.style.transition = "opacity 1.2s ease-in-out"; o.style.pointerEvents = "none";
+      o.style.opacity = "0";
+    }, 1500);
+    setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 2900);
+  }
+
+  /* ---------- Links abfangen ---------- */
+  var FILE = /\.(pdf|zip|pptx?|docx?|xlsx?|mp3|mp4|png|jpe?g|gif|svg|txt|gs)(\?|#|$)/i;
+  function isGalaxy(u) { return /^\/(demo\/)?(index\.html)?$/.test(u.pathname); }
+  function clean(s) { return (s || "").replace(/[←→↗⬇]/g, "").replace(/^[\s\u{1F000}-\u{1FFFF}☀-➿️‍]+/u, "").replace(/^(Zurück )?(zur|zum|zu)\s+/i, "").replace(/\s+/g, " ").trim(); }
+  D.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (a.hasAttribute("download") || a.hasAttribute("data-no-warp") || (a.target && a.target !== "_self")) return;
+    var h = a.getAttribute("href") || ""; if (!h || h.charAt(0) === "#" || /^(mailto|tel|javascript|blob|data):/i.test(h)) return;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (u.origin !== location.origin || FILE.test(u.pathname) || u.pathname === location.pathname) return;
+    var ttl = a.getAttribute("data-warp-title"), ico = a.getAttribute("data-warp-ico"), img = a.getAttribute("data-warp-img");
+    var h3 = a.querySelector("h3"), ic = a.querySelector(".ico");
+    if (!ttl && h3) ttl = h3.textContent.trim(); if (!ico && ic) ico = ic.textContent.trim();
+    if (isGalaxy(u)) { ttl = "Meine Lerngalaxie" + (DEMO.test(u.pathname) ? " (Demo)" : ""); ico = ico || "🪐"; img = ""; }
+    var r = a.getBoundingClientRect();
+    e.preventDefault();
+    go(u.href, { ttl: ttl || clean(a.textContent) || "nächste Station", ico: ico || "🚀", img: img || "", x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  });
+
+  window.LWWarp = { go: go };
+})();
+
+/* Lerngalaxie Academy – Reisetagebuch: Wer mindestens 5 Minuten auf einer Seite unterwegs war (Tab sichtbar),
+   bekommt sie als „bereist“ eingetragen (localStorage „aca-progress“, nur auf diesem Gerät).
+   Die Academy-Startseite zeigt daraus oben rechts „Galaxie bereist: … %“. */
+(function () {
+  try {
+    var p = location.pathname.replace(/index\.html$/, ""); if (p.slice(-1) !== "/") p += "/";
+    if (/^\/(demo\/)?(academy\/)?$/.test(p)) return;
+    var K = "aca-progress", read = function () { try { return JSON.parse(localStorage.getItem(K) || "{}") || {}; } catch (e) { return {}; } };
+    if (read()[p]) return;
+    var t = 0, iv = setInterval(function () {
+      if (document.hidden) return; t += 5; if (t < 300) return;
+      clearInterval(iv); var o = read(); if (!o[p]) { o[p] = Date.now(); try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
+    }, 5000);
+  } catch (e) {}
+})();
