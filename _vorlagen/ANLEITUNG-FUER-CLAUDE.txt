@@ -1,7 +1,7 @@
-# Anleitung für Claude – Lerngalaxie-Vorlage
+# Lernwelten-Vorlage – Anleitung für Claude
 
-Dies ist eine statische Website (GitHub Pages, Benutzer-Seite `<name>.github.io`). Jede Seite ist ein Ordner mit `index.html`.
-Startseite: `index.html` – alle Reiter und Kacheln stehen im Block `const SECTIONS = [...]` (Kommentar „INHALT“ darüber).
+Dieses Paket stammt aus Herrn Jaegers Fortbildung „Eigene Lernwelten bauen“. Die Lehrkraft spricht kein Programmieren –
+bitte erledige alles selbst und erkläre nur die Schritte, die sie selbst klicken muss.
 
 ## ⚠ GITHUB ZUERST – nie woanders veröffentlichen (gilt für JEDEN Auftrag)
 „Online stellen“ heißt hier IMMER: Dateien ins Repository `<benutzername>.github.io` der Lehrkraft schreiben und committen.
@@ -19,18 +19,23 @@ Nur dort finden die Seiten `er-config.js` (Live-Ranking, Lehrkraft-Ansicht) und 
 5. B2 (Script): Die `/exec`-Adresse gilt erst als eingerichtet, wenn sie in `er-config.js` UND `lib/tools-config.js` im Repo committet ist.
    Kontrolle für die Lehrkraft: `https://<benutzername-klein>.github.io/er-config.js` zeigt die Adresse.
 
-## Zuerst: Was hat die Lehrkraft schon? (aus der Fortbildung)
-Die Lehrkraft hat meist schon ein Repo `<name>.github.io` mit eigenen Seiten (Übungsseite aus B1, Escape Room aus B3)
-und ein eingerichtetes Google-Script. Deshalb:
-- **Nichts überschreiben, was schon da ist.** Vorhandene Seiten-Ordner behalten und als Kacheln in `SECTIONS` aufnehmen
-  (z. B. Reiter „Meine Seiten“). Eine vorhandene Übersichtsseite (Wurzel-`index.html`) wird durch die Lerngalaxie ersetzt –
-  vorher deren Links/Kacheln übernehmen.
-- **Vorhandene Script-Adressen weiterverwenden:** steht schon eine `/exec`-URL in einer vorhandenen `er-config.js`, einem
-  Escape Room oder einer `tools-config.js`, diese in `er-config.js` bzw. `lib/tools-config.js` der Lerngalaxie eintragen –
-  dann laufen Ranking & Lehrkraft-Ansicht sofort.
-- Fehlt noch ein Google-Script, das kurz anbieten (siehe unten) – nicht ungefragt neue Konten anlegen lassen.
-- Ziel: Die Lehrkraft muss nur sagen, was sie will. Alles Technische erledigt Claude; nur Klicks bei Google/GitHub macht sie selbst.
-
+## Inhalt
+- `uebungsseite-vorlage/index.html` – Vorlage für ÜBUNGSSEITEN (~30 KB, eine Datei, ohne Server/Konto, läuft auch mit der Gratis-Version):
+  Schwierigkeitsgrade (Basis/Standard/Profi), Missionen, 4 Aufgabentypen (Lücke, Auswahl, Richtig/Falsch, Sortieren),
+  Tipps, aufmunternde Rückmeldungen bei Fehlern, Lösung + Erklärung nach dem 2. Versuch, XP, Level, Serien, Abzeichen,
+  Konfetti, Spickzettel zum Drucken; Fortschritt im Browser (localStorage).
+  ALLE Inhalte stehen im Block `CONFIG` – für eine neue Seite normalerweise NUR diesen Block (und ggf. die Farben in `:root`)
+  ersetzen, die Technik darunter nicht neu schreiben. Beispielinhalt („Einheiten & Umrechnen“) komplett austauschen.
+  `storageKey` für jede Seite eindeutig wählen. Pro Mission und Stufe mind. `roundLength` Aufgaben (besser 6–8).
+- `escape-room-vorlage/index.html` – fertiger Beispiel-Escape-Room („Grand Theft Döner 3“, will/going-to-future, Englisch, 45 Min.; Design nur Beispiel, s. u.)
+  mit Teams, Punkten, Tipps, Mini-Spielen, Musik, Vorlesen, Lehrkraft-Ansicht und Live-Ranking. Eine einzige HTML-Datei (~520 KB).
+  Bitte mit Code bearbeiten (Python/Skripte), nicht komplett neu schreiben: Story, Design, Räume, Aufgaben, Lösungen, Bilder und Texte austauschen.
+- `er-config.js` – Adresse des Google-Scripts (`window.ER_API = "https://script.google.com/macros/s/…/exec"`). Gehört ins Wurzelverzeichnis
+  des Repositorys `<benutzername>.github.io`. Jeder Raum lädt sie mit `<script src="/er-config.js">`.
+- `Lerngalaxie-Script.gs` – EIN Google Apps Script für alles: Escape Rooms (Teams, Punkte, Ranking, Lehrkraft-Ansicht, KI-Rückmeldung)
+  UND die Werkzeuge der Lerngalaxie-Vorlage (Exit Ticket, Peer-Feedback, Schreibwerkstatt, Ideen-Board, Listening Studio …).
+- `lib/tools-config.js` – dieselbe Script-Adresse für die Werkzeuge (`window.LW_TOOLS_API`). Gehört nach `/lib/tools-config.js`.
+- `PROJEKT-ANWEISUNGEN.txt` – Vorlage für die Anweisungen eines Claude-Projekts (siehe B5).
 
 ## Groß-/Kleinschreibung – bitte IMMER beachten
 GitHub Pages unterscheidet Groß- und Kleinschreibung. Ein einziger Großbuchstabe an der falschen Stelle → „404 – Seite nicht gefunden“.
@@ -45,73 +50,102 @@ GitHub Pages unterscheidet Groß- und Kleinschreibung. Ein einziger Großbuchsta
   nur ihren Inhalt komplett ersetzen. Bei Dateinamen im Script-Editor spielt die Schreibweise keine Rolle.
 - Nach dem Veröffentlichen die Adresse selbst nennen (zum Anklicken statt Abtippen). Kommt „404“: zuerst Schreibweise von Ordner und `index.html` prüfen.
 
-## Typische Aufträge
-- **Eigene Galaxie anlegen:** Inhalt in das Repo `<github-name>.github.io` der Lehrkraft legen (Wurzel), committen, Adresse nennen.
-  Name/Titel anpassen: `<title>`, `<h1>` und `wTtl` in index.html; „Herr Muster“/„Mr Muster“/„Max Muster“ überall ersetzen
-  (auch in den Seiten; Escape-Room-Inhalte stecken teils in `window.__PACK__` – Base64, XOR mit dem Schlüssel aus `unpack()`,
-  danach JSON: entschlüsseln, ändern, wieder verschlüsseln).
-- **Räume entfernen:** Ordner löschen UND die Kachel in `SECTIONS` entfernen.
-- **Neue Seite:** Ordner anlegen, Kachel in `SECTIONS` ergänzen (`href: "/ordner/"`). Absolute Pfade wie `/lib/…` funktionieren nur
-  auf einer Benutzer-Seite (`name.github.io`), nicht in einem Unterordner-Projekt.
-- **Neuer Escape Room („Bau mir einen Escape Room zu …“):** Technik eines vorhandenen Raums übernehmen – bevorzugt
-  `_vorlagen/escape-room/` (falls vorhanden), sonst `grand-theft-doener-3/` kopieren. Neuer Ordner (klein, ohne Umlaute), eigenes
-  Raum-Kürzel (`?room=…`), Story/Design/Aufgaben/Lösungen passend zu Fach und Klasse NEU, Titel der Lehrkraft-Ansicht (`DEFAULT_TITLE`)
-  mit dem Namen der Lehrkraft, Kachel in `SECTIONS`. Ranking & Lehrkraft-Ansicht laufen über die vorhandene `er-config.js` – Script NICHT ändern.
-  Sprache = Unterrichtssprache des Fachs (Englisch-Räume auf Englisch, sonst Deutsch). Bei deutschen Räumen die GESAMTE Oberfläche
-  für Lernende übersetzen (Knöpfe, Hinweise, Pop-ups, Panik-/Bonus-Texte – die Vorlage hat englische Reste wie „MISTAKES“,
-  „Teacher only“, „silent mode“), `<html lang="de">` setzen und am Ende nach englischen Resten suchen.
-- **Galaxie umbenennen:** `<title>`, `<h1>`, `wTtl` und alle Vorkommen von „Herr Muster“/„Mr Muster“/„Max Muster“ (auch in den Räumen).
-- **Start-Passwort** der Lehrkraft-Ansicht in allen Räumen: `lehrer`, Lehrercode `SKIP` (passt zum Lerngalaxie-Script). Die Lehrkraft ändert
-  es selbst in der Lehrkraft-Ansicht unter „Einstellungen“ – nicht im Code.
-- **Fach-/Stil-Anpassung:** Design und Story passend zum Fach der Lehrkraft gestalten; Technik (Teams, Punkte, Lehrkraft-Ansicht) beibehalten.
+## Welche Vorlage?
+- „Übungsseite“, „Übungen“, „Trainer“, „Quiz zum Selbstüben“ → `uebungsseite-vorlage/`
+- „Escape Room“ → `escape-room-vorlage/` (+ `er-config.js`; Ranking/Lehrkraft-Ansicht laufen über das Lerngalaxie-Script)
+- Gratis-Version / Nachrichtenlimit knapp: für Übungsseiten nur die Übungsseiten-Vorlage lesen, die Escape-Room-Datei
+  (~520 KB) gar nicht öffnen. Kurz antworten, nur den CONFIG-Block erzeugen und in die Vorlage einsetzen.
 
-## Lerngalaxie Academy (Seite für Lernende) und Lehrkraft-Schutz
-- `academy/` ist die Startseite für LERNENDE (eigener Block `const SECTIONS = [...]` in `academy/index.html`, Format wie auf der
-  Startseite plus `lv` für die Klassenstufen-Filter). Dort NUR Seiten für Lernende eintragen – keine Lehrkraft-Werkzeuge
-  (Timer, Automat, Arbeitsblatt-Werkstatt, Listening Studio für Lehrkräfte …). Eigene Trainer der Academy: `academy/listening/`,
-  `academy/textanalyse/`, `academy/cartoon/`, `academy/vokabeln/` (Vocab Voyager; Wortpakete in `academy/vokabeln/packs.js`,
-  die auch Word Fighters in `vokabel-duell/` nutzt – Pakete dort ergänzen/ändern, nicht doppelt anlegen) (gemeinsame Helfer: `academy/academy.js`, KI mit Tageslimit pro Gerät).
-- Neue Seite für Lernende → Kachel in `SECTIONS` der Startseite UND in `academy/index.html`. Seite entfernt → aus beiden entfernen.
-  Hinweise passend zu Fach und Lernenden der Lehrkraft umschreiben (Reiter, Texte, Stufen in `LEVELS`/`LVNAME`).
-- Abgeschlossenes System: `warp-in.js` biegt auf nicht entsperrten Geräten alle Links zur Startseite (`/`, `/#…`) in die Academy um.
-  Jede neue Seite bindet `<script src="/warp-in.js?v=5"></script>` ein und verlinkt zurück auf `/` bzw. `/#reiter` – nie direkt auf
-  Lehrkraft-Werkzeuge.
-- Lehrkraft-Schutz: `lib/lw-gate.js` als ERSTES Script im `<head>` – `data-mode="all"` (ganze Seite nur Lehrkräfte, z. B. Startseite,
-  Werkzeuge), `hash` (nur `#lehrer…` geschützt), `nocode` (Ideen-Board). Neue Lehrkraft-Werkzeuge bekommen `data-mode="all"`.
-  Start-Passwort `lehrer`.
-- **Passwort ändern oder vergessen** („Setz mein Lerngalaxie-Passwort neu“): Die Lehrkraft nennt dir im Chat das neue Passwort
-  (das ist ihr eigenes Claude-Konto – das ist in Ordnung). Berechne
-  `TOKEN = sha256hex("lw-gate:" + PASSWORT)` und `CHECK = sha256hex("lw-gate-check:" + TOKEN)` (z. B. mit Python), trage CHECK in
-  `lib/lw-gate.js` bei `var CHECK = "…"` ein und committe. Das alte Passwort wird NICHT gebraucht. Danach sind alle Geräte gesperrt;
-  das neue Passwort einmal pro Gerät eingeben. Das Passwort selbst nirgends in Dateien schreiben – nur CHECK.
-- **Escape-Room-Passwort vergessen** (Lehrkraft-Ansicht der Räume, im Google-Script gespeichert): In der Google-Tabelle
-  des Lerngalaxie-Scripts im Blatt des Raums die Zeile `settings` löschen → wieder Start-Passwort `lehrer`. Führe die Lehrkraft
-  durch diesen einen Klick (Tabelle öffnen → Blatt → Zeile `settings` → Zeile löschen).
-- Die Academy-Adresse (`https://<benutzername-klein>.github.io/academy/`) nach dem Veröffentlichen nennen; QR-Code: `/academy/#qr`.
+## Für jedes Fach: Design und Stil
+Die Escape-Room-Vorlage ist ein BEISPIEL aus dem Englischunterricht (Grand Theft Döner 3, Retro-Arcade-Look). Übernimm daraus nur die
+TECHNIK: Teams, Punkte, Tipps, Mini-Spiel-Mechaniken, Timer, Musik/Vorlesen, Lehrkraft-Ansicht, Live-Ranking, Lehrercode.
+Story, Bösewicht, Rahmenhandlung, Farben, Schriften, Bilder, Sounds, Raumnamen und Aufgaben gestaltest du NEU – passend zum
+Fach, Thema und zur Klasse der Lehrkraft. Das Ergebnis soll nicht nach Döner/Arcade aussehen, außer das ist ausdrücklich gewünscht.
 
-## Google-Script (nur für Ranking/Lehrkraft-Ansicht und Werkzeuge nötig)
-- EIN Script für alles: `apps-script/lerngalaxie.gs` → script.google.com → neues Projekt → Code in die vorhandene `Code.gs` einfügen →
-  speichern → Funktion `setup` ausführen → Zulassen (legt beide Tabellen und den Drive-Ordner fürs Ideen-Board an) →
-  Bereitstellen als Web-App (Ausführen als: Ich · Zugriff: Jeder) → DIESELBE `/exec`-URL in `er-config.js` (`window.ER_API`) UND
-  `lib/tools-config.js` (`window.LW_TOOLS_API`) eintragen.
-- Hat die Lehrkraft aus der Fortbildung schon ein Lerngalaxie-Script (oder ältere getrennte Scripts)? Vorhandene Adressen weiterverwenden.
-  Ältere getrennte Scripts: Escape-Room-Adresse → `er-config.js`, Werkzeuge-Adresse → `lib/tools-config.js`. Nichts neu einrichten lassen.
-- KI-Anweisungen der Werkzeuge stehen in `lib/lw-ai.js` (nicht im Script). Neue/geänderte KI-Funktionen → nur diese Datei ändern, das
-  Script bleibt unverändert. Escape-Room-KI-Schreibaufgaben: Raster als `ki-raster.json` im Raumordner (siehe Vorlagen-Paket-Anleitung).
-  Das Script nur ändern, wenn es wirklich nicht anders geht – dann der Lehrkraft ausdrücklich sagen, dass sie es neu einfügen muss
-  (Code ersetzen → speichern → Bereitstellungen verwalten → ✏️ → Neue Version; die Adresse bleibt).
-- Listening Studio (`hoerverstehen/`): Hörtext, Arbeitsblatt und Audiosuche brauchen `ANTHROPIC_API_KEY`. Eigene MP3 hochladen (Aktion
-  `listenupload`, legt Dateien im Drive-Ordner „Lerngalaxie – Listening Studio Audio“ ab) braucht den aktuellen Script-Stand. MP3 mit natürlichen
-  Stimmen optional über Script-Eigenschaft `GOOGLE_TTS_KEY` (Google Cloud Text-to-Speech API, Schlüssel auf diese API beschränken;
-  keine neue Bereitstellung nötig). Ohne Schlüssel nutzt die Seite die Gerätestimmen.
-- Ohne Script laufen sofort: Timer (`timer/`, Mini-Timer über `timer-widget.js` auf vielen Seiten), Freiwilligen-Automat
-  (`randomizer/`), Arbeitsblatt-Werkstatt (`arbeitsblatt-werkstatt/` – erzeugt einen Auftrag, den die Lehrkraft Claude gibt).
-- KI: Script-Eigenschaft `ANTHROPIC_API_KEY` – die Lehrkraft trägt den Schlüssel selbst ein, nie in den Chat. Kostenbremse:
-  Script-Eigenschaft `AI_DAILY_LIMIT` (Standard 150 KI-Anfragen pro Tag, gilt für alle Seiten zusammen).
-- Lehrkraft macht die Klicks bei Google selbst (Zulassen, Bereitstellen); Claude erklärt Schritt für Schritt.
+Ablauf:
+1. Hat die Lehrkraft einen Stil genannt („im Stil von …“), setze ihn um.
+2. Wenn nicht: frage EINMAL kurz nach und biete 3 konkrete Vorschläge passend zu Fach und Thema an, jeweils mit einem Satz
+   zur Story und dem Look, z. B.
+   - Kfz-Technik: „Werkstatt-Krimi – ein Oldtimer ist manipuliert, ihr findet den Fehler, bevor er vom Hof rollt“
+   - Holzbautechnik: „Sägewerk-Mission – der Dachstuhl muss bis Feierabend stehen“
+   - Informatik: „Hacker im Serverraum – stoppt den Virus, bevor das Schulnetz fällt“
+   - Mathematik: „Tresor-Knacker – nur wer richtig rechnet, öffnet die nächste Tür“
+   - Deutsch: „Verschwundenes Manuskript im Verlagshaus“ · Englisch: „Agentenmission in London“
+   (Die Beispiele sind Anregungen – passe sie an das konkrete Thema an.) Ein Vorschlag ist als „Empfehlung“ markiert;
+   sagt die Lehrkraft nur „mach einfach“, nimm die Empfehlung.
+3. Aufgaben fachlich korrekt und klassengerecht formulieren; Sprache der Aufgaben = Unterrichtssprache des Fachs
+   (Englisch-Räume auf Englisch, sonst Deutsch), außer die Lehrkraft wünscht es anders.
+   Ist der Raum NICHT auf Englisch (z. B. Deutsch, Kfz, Mathe …): die GESAMTE Oberfläche für Lernende übersetzen – Knöpfe, Hinweise,
+   Fehlermeldungen, Pop-ups, Musik-/Ton-Hinweise, Panik- und Bonus-Texte (die Vorlage hat dort englische Reste wie „MISTAKES“,
+   „Teacher only“, „silent mode“, „no minus points“) – und `<html lang="de">` setzen. Am Ende kurz nach englischen Resten suchen.
+4. Auch Übungsseiten bekommen ein zum Fach passendes Design (Farben in :root, Icons, Missionsnamen, Texte). Bei Übungsseiten
+   reicht meist eine kurze Stil-Rückfrage oder eine sinnvolle Annahme – nicht übertreiben.
 
-## Bedienung
-Vor jedem Löschen (Namen, Klassen, Karten, Tickets …) eine kurze Bestätigungsabfrage einbauen. Design hell und freundlich.
+## Wichtig beim Anpassen
+- Jeder Raum braucht ein eigenes Kürzel im Ranking: in der index.html `?room=vorlage` durch einen neuen Namen ersetzen (z. B. `?room=if-clauses`, klein).
+- Start-Passwort der Lehrkraft-Ansicht: `lehrer`, Lehrercode: `SKIP` (in der Lehrkraft-Ansicht unter „Einstellungen“ ändern – das Script dafür NICHT anfassen).
+- Titel der Lehrkraft-Ansicht (`DEFAULT_TITLE`, z. B. „Meine Zukunfts-Zentrale“) passend zur Story und mit dem Namen der Lehrkraft setzen.
+- Keine echten Namen von Lernenden, keine Noten in die Seiten schreiben (öffentlich!).
+- Veröffentlichen (beide Vorlagen gleich): Ordner (z. B. `if-clauses/index.html`, alles klein) ins Repository `<benutzername>.github.io` legen → erreichbar unter `https://<benutzername>.github.io/if-clauses/`.
+- KI-Rückmeldung in einem Escape Room (Schreibaufgabe): Raster als Datei `ki-raster.json` in den Raumordner legen
+  (Format wie ein Eintrag in `AI_ROOMS`: `{ "CONTEXT":"…", "STORY":"…", "TEXT_LABEL":"…", "LEVEL":"…", "TASKS": { "aufgabe1": { "instructions":"…",
+  "criteria":[{"id":"…","label":"…","check":"…"}], "grading":true } } }`). Aufruf aus der Seite:
+  `fetch(ER_API + "?api=feedback", {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({room, task, text,
+  src: location.origin + location.pathname.replace(/[^/]*$/, "") + "ki-raster.json"})})` (Apps Script kann keine CORS-Preflights).
+  Das Script lädt das Raster selbst von der GitHub-Seite – das Script muss dafür NICHT geändert werden. (Sicherheit: Es akzeptiert nur
+  Raster von der github.io-Seite, von der das erste Raster kam.) Handschrift-Fotos: `?api=transcribe {room, images:[…]}`.
 
-## Datenschutz
-Keine echten Nachnamen oder Noten von Lernenden in die Seiten schreiben – die Seiten sind öffentlich.
+## B0 · GitHub verbinden (in der Fortbildung, vor B1)
+Satz der Lehrkraft: „Verbinde bitte mein GitHub, damit du dort meine Seiten speichern kannst. Mein Repository heißt <name>.github.io.“
+Richte den Schreibzugriff auf GENAU dieses Repository ein. Ist GitHub noch nicht verknüpft: Link https://claude.ai/customize/connectors/integration-github
+nennen → dort GitHub-Konto verbinden und „Claude GitHub App“ installieren (Repository access: alle oder `<name>.github.io`) → Lehrkraft schreibt „fertig“ → Repository erneut hinzufügen. Danach kurz
+bestätigen: „GitHub ist verbunden – jetzt kommt B1.“ Fehlt das Repository noch, beim Anlegen helfen (Name genau `<name>.github.io`, klein, öffentlich).
+Im selben Chat geht es mit B1 weiter.
+
+## B2 · Das Lerngalaxie-Script (EIN Google-Script für alles)
+Meist im selben Chat wie B1 (Zip ist schon da). Satz der Lehrkraft: „Jetzt hilf mir bitte, mein Lerngalaxie-Script einzurichten.“ Zeige den kompletten Inhalt von `Lerngalaxie-Script.gs` als Codeblock
+zum Kopieren (oder als Datei zum Herunterladen) und führe Schritt für Schritt – immer nur 1–2 Schritte, dann auf Rückmeldung warten:
+1. script.google.com → „Neues Projekt“ → Projektname genau „Meine Lerngalaxie“ (daran findet die Lehrkraft es später unter „Meine Projekte“ wieder) → den Code in die vorhandene Datei `Code.gs` einfügen
+   (alten Inhalt komplett ersetzen, Datei NICHT umbenennen) → 💾 speichern.
+2. Oben in der Funktionsauswahl `setup` wählen → ▶ Ausführen → „Berechtigungen prüfen“ → Konto wählen → „Erweitert“ →
+   „Zu … wechseln (unsicher)“ → alle Häkchen → „Zulassen“. (Eigenes Script – die Warnung ist normal.) Im Protokoll erscheinen drei ✅.
+3. Bereitstellen → „Neue Bereitstellung“ → Zahnrad → „Web-App“ → Ausführen als: **Ich** · Zugriff: **Jeder** → Bereitstellen →
+   die Web-App-URL (endet auf `/exec`) kopieren und in den Chat schicken.
+4. Claude trägt DIESELBE Adresse in `er-config.js` (Wurzel, `window.ER_API`) UND `lib/tools-config.js` (`window.LW_TOOLS_API`) im Repo
+   `<name>.github.io` ein und committet. Test: `<exec>?room=test&action=config` im Browser zeigt `{"ok":true …}`.
+- KI ist hierfür NICHT nötig. KI-Schlüssel nur in Teil C / Anhang (Script-Eigenschaft `ANTHROPIC_API_KEY`, die Lehrkraft trägt ihn
+  selbst ein – NIE in den Chat schreiben lassen). Kostenbremse: Script-Eigenschaft `AI_DAILY_LIMIT` (Standard 150 KI-Anfragen pro Tag).
+- Nach Code-Änderungen am Script: Bereitstellen → Bereitstellungen verwalten → ✏️ → Version „Neue Version“ → Bereitstellen (Adresse bleibt).
+  ABER: Fast nie nötig. KI-Anweisungen der Werkzeuge stehen in `lib/lw-ai.js` (GitHub), KI-Raster der Escape Rooms in `ki-raster.json`.
+  Ändere das Script nur, wenn es wirklich nicht anders geht, und sage der Lehrkraft dann ausdrücklich: „Dieses eine Mal musst du das Script neu einfügen.“
+- Hatte die Lehrkraft früher ZWEI Scripts (Escape-Room-Script + Werkzeuge-Script)? Beide laufen weiter – nichts umstellen, außer sie möchte es.
+
+## B3 · Escape Room (in der Fortbildung, direkt nach B2)
+Satz der Lehrkraft: „Hier ist das Vorlagen-Paket aus der Fortbildung. Baue mir daraus einen Escape Room zu [Thema] … und stell ihn online.“
+Dieselbe Zip wie bei B1 (liegt im Ordner „Lernwelten“ der Lehrkraft). Ist das Script aus B2 schon eingerichtet, steht die `/exec`-Adresse
+bereits in `er-config.js` im Repo – weiterverwenden, NICHT neu einrichten lassen.
+Prüfe das wirklich im Repo: Ist `window.ER_API` dort leer oder fehlt die Datei, sag das sofort (sonst fehlt das Live-Ranking)
+und hol B2 nach – nicht ohne Ranking „fertig“ melden. Ablauf wie unter „Für jedes Fach: Design und Stil“.
+Während Claude baut, startet die Lehrkraft parallel in einem NEUEN Chat ihre Lerngalaxie (B4) – den Raum später dort als Kachel aufnehmen.
+
+## B5 · Claude dauerhaft einrichten („Ab jetzt nur noch sagen, was ich will“)
+Meist im Lerngalaxie-Chat (B4) – dann kennst du Namen, Fächer und Galaxie schon. Satz der Lehrkraft: „Richte mich so ein, dass ich ab jetzt nur noch sagen muss, was ich will.“ Ziel: Künftige Chats brauchen weder Zip noch Erklärungen.
+0. Hat die Lehrkraft schon ihre eigene Lerngalaxie (aus der Lerngalaxie-Vorlage, B4)? Dann im Projekt-Text erwähnen, dass
+   die Startseite `index.html` mit dem Block `SECTIONS` die Lerngalaxie ist und neue Seiten dort als Kachel ergänzt werden.
+1. Lege die Vorlagen ins Repo `<name>.github.io` in den Ordner `_vorlagen/` (Unterstrich: GitHub Pages veröffentlicht den Ordner nicht,
+   solange keine `.nojekyll`-Datei im Repo liegt – sonst ist er zwar erreichbar, enthält aber nichts Geheimes):
+   `_vorlagen/uebungsseite/index.html`, `_vorlagen/escape-room/index.html`, `_vorlagen/ANLEITUNG-FUER-CLAUDE.txt`, `_vorlagen/Lerngalaxie-Script.gs`. Committen.
+2. Fülle `PROJEKT-ANWEISUNGEN.txt` aus (GitHub-Name, Adresse, Name/Anrede, Fächer, Klassen ohne Namen von Lernenden, Script vorhanden ja/nein)
+   und zeige den fertigen Text als Codeblock zum Kopieren.
+3. Erkläre die Klicks: claude.ai → links „Projekte“ → „+ Neues Projekt“ → Name „Meine Lernwelten“ → „Projekt erstellen“ →
+   rechts bei „Anweisungen“ (Instructions) den Text einfügen → speichern. Ab jetzt neue Chats IN diesem Projekt starten.
+   (Gratis-Version ohne Projekte? Dann den Text als Datei `meine-lernwelten.txt` speichern lassen und künftig zu Beginn in den Chat ziehen.)
+4. Zum Schluss in 3 Zeilen sagen, was ab jetzt gilt: „Projekt öffnen → sagen, was du willst → Link testen.“
+
+## Anhang · Für Interessierte (nach der Fortbildung)
+- KI-Schlüssel: platform.claude.com → Konto → 5 $ aufladen (Auto-reload AUS) → API-Key erstellen → im Script: Zahnrad
+  „Projekteinstellungen“ → „Script-Eigenschaften“ → `ANTHROPIC_API_KEY`. Kostenbremse `AI_DAILY_LIMIT` (z. B. 200). Keine neue Bereitstellung nötig.
+- MP3 mit natürlichen Stimmen (Listening Studio): Google Cloud → „Cloud Text-to-Speech API“ aktivieren → API-Schlüssel, auf diese API beschränken
+  → Script-Eigenschaft `GOOGLE_TTS_KEY`. Die Google-Cloud-Konsole kann eine Zahlungsmethode verlangen; das Gratis-Kontingent reicht für Schulzwecke meist aus.
+- Automatische Script-Updates über GitHub (clasp + GitHub Action): möglich, aber für fast alle unnötig, weil das Script praktisch nie
+  geändert werden muss. Nur für Technik-Fans, gemeinsam mit Claude – und niemals Google-Zugangsdaten in ein öffentliches Repo legen.
